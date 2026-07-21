@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan Analisa Kandidat — Full Stack Engineer (IBM via PT LKI)</title>
+<style>
+  :root{
+    --navy:#1b2a41;
+    --navy-2:#25395a;
+    --slate:#4a5a70;
+    --slate-l:#6b7c93;
+    --line:#dfe4ea;
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --accent:#c8622a;
+    --green:#1f6b45;
+    --blue:#1f5fa8;
+    --yellow:#b8860b;
+    --grey:#7c8798;
+    --red:#a52a2a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:#22303f;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:15px;
+    line-height:1.65;
+  }
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px 72px;}
+  header.masthead{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:44px 0 38px;margin-bottom:34px;
+  }
+  header.masthead .wrap{padding-bottom:0;}
+  header.masthead .eyebrow{
+    text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;
+    color:#a9bcd6;font-weight:600;margin:0 0 10px;
+  }
+  header.masthead h1{margin:0 0 8px;font-size:31px;line-height:1.25;font-weight:700;letter-spacing:-.01em;}
+  header.masthead .sub{margin:0;color:#c3d2e6;font-size:16px;}
+  .meta-strip{
+    display:flex;flex-wrap:wrap;gap:0 40px;margin-top:24px;
+    padding-top:20px;border-top:1px solid rgba(255,255,255,.18);
+  }
+  .meta-strip div{font-size:13px;color:#c3d2e6;}
+  .meta-strip strong{display:block;color:#fff;font-size:15px;font-weight:600;}
+
+  h2.section{
+    font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent);
+    font-weight:700;margin:52px 0 6px;
+  }
+  h2.section + .section-title{margin:0 0 20px;font-size:24px;font-weight:700;color:var(--navy);letter-spacing:-.01em;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 1px 3px rgba(27,42,65,.06),0 6px 18px rgba(27,42,65,.05);
+    padding:26px 28px;margin-bottom:22px;
+  }
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;margin-bottom:20px;}
+  .stat{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+    box-shadow:0 1px 3px rgba(27,42,65,.05);
+  }
+  .stat .num{font-size:30px;font-weight:700;color:var(--navy);line-height:1.1;}
+  .stat .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--slate-l);margin-top:5px;font-weight:600;}
+
+  .badge{
+    display:inline-block;padding:3px 10px;border-radius:20px;font-size:11.5px;
+    font-weight:700;letter-spacing:.03em;white-space:nowrap;color:#fff;
+  }
+  .b-senior{background:var(--green);}
+  .b-middle{background:var(--blue);}
+  .b-junior{background:var(--yellow);}
+  .b-nomatch{background:var(--grey);}
+  .b-warn{background:var(--red);}
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th{
+    text-align:left;padding:10px 8px;border-bottom:2px solid var(--navy);
+    font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--navy);font-weight:700;
+  }
+  td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  .num-cell{text-align:center;font-variant-numeric:tabular-nums;}
+
+  .bar{background:#e8ecf1;border-radius:4px;height:8px;width:100%;overflow:hidden;min-width:70px;}
+  .bar > span{display:block;height:100%;border-radius:4px;background:var(--navy-2);}
+  .bar.hi > span{background:var(--green);}
+  .bar.mid > span{background:var(--blue);}
+  .bar.lo > span{background:var(--yellow);}
+  .bar.no > span{background:var(--grey);}
+  .score-inline{display:flex;align-items:center;gap:9px;}
+  .score-inline b{font-variant-numeric:tabular-nums;min-width:24px;}
+
+  .cand{
+    background:var(--card);border:1px solid var(--line);border-radius:10px;
+    box-shadow:0 1px 3px rgba(27,42,65,.06),0 6px 18px rgba(27,42,65,.05);
+    margin-bottom:26px;overflow:hidden;
+  }
+  .cand-head{
+    display:flex;justify-content:space-between;align-items:flex-start;gap:20px;
+    padding:22px 28px;border-bottom:1px solid var(--line);background:#fbfcfd;flex-wrap:wrap;
+  }
+  .cand-head h3{margin:0 0 4px;font-size:21px;color:var(--navy);font-weight:700;}
+  .cand-head .contact{font-size:13px;color:var(--slate-l);margin:0;}
+  .cand-head .role{font-size:13.5px;color:var(--slate);margin:6px 0 0;}
+  .bigscore{text-align:right;min-width:110px;}
+  .bigscore .n{font-size:40px;font-weight:700;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums;}
+  .bigscore .of{font-size:13px;color:var(--slate-l);}
+  .bigscore .badge{margin-top:8px;}
+  .cand-body{padding:22px 28px 26px;}
+  .cand-body h4{
+    margin:24px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;
+    color:var(--accent);font-weight:700;
+  }
+  .cand-body h4:first-child{margin-top:0;}
+  .cand-body p{margin:0 0 12px;}
+  .cand-body ul{margin:0 0 12px;padding-left:20px;}
+  .cand-body li{margin-bottom:5px;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;}
+  .warnbox{
+    border-left:4px solid var(--red);background:#fdf3f2;padding:12px 16px;border-radius:0 6px 6px 0;margin:8px 0 12px;
+  }
+  .warnbox strong{color:var(--red);}
+  .notebox{
+    border-left:4px solid var(--accent);background:#fdf6f1;padding:12px 16px;border-radius:0 6px 6px 0;margin:8px 0 12px;
+  }
+  .infobox{
+    border-left:4px solid var(--blue);background:#f1f6fc;padding:12px 16px;border-radius:0 6px 6px 0;margin:8px 0 12px;
+  }
+  .salary{font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;}
+  .muted{color:var(--slate-l);font-size:13px;}
+  .qlist{counter-reset:q;list-style:none;padding-left:0;}
+  .qlist li{
+    counter-increment:q;position:relative;padding-left:34px;margin-bottom:10px;
+  }
+  .qlist li::before{
+    content:counter(q);position:absolute;left:0;top:1px;
+    width:23px;height:23px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .team-table td:first-child{font-weight:600;}
+  .total-row td{border-top:2px solid var(--navy);font-weight:700;background:#fbfcfd;}
+  footer{
+    margin-top:48px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:12.5px;color:var(--slate-l);
+  }
+
+  td.note{font-size:12px;line-height:1.5;color:var(--slate);}
+  td.note strong{color:var(--navy);}
+  td.note em{color:var(--accent);font-style:normal;font-weight:600;}
+  a.cvlink{
+    display:inline-block;padding:4px 11px;border-radius:5px;background:var(--navy);
+    color:#fff;text-decoration:none;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;
+  }
+  a.cvlink:hover{background:var(--accent);}
+  table.compare td{vertical-align:top;}
+  table.compare .num-cell,table.compare td:nth-child(2){vertical-align:middle;}
+  @media print{
+    a.cvlink{background:none;color:var(--navy);padding:0;text-decoration:underline;}
+    a.cvlink::after{content:" ↗";}
+    table.compare{font-size:9.5px;}
+    td.note{font-size:9px;}
+  }
+
+  td.note-cell{position:relative;font-size:12.5px;line-height:1.5;color:var(--slate);}
+  td.note-cell strong{color:var(--navy);}
+  .more-btn{
+    display:block;margin-top:6px;padding:0;border:none;background:none;cursor:pointer;
+    font-family:inherit;font-size:11.5px;font-weight:700;color:var(--accent);
+    letter-spacing:.02em;text-decoration:underline;text-underline-offset:2px;
+  }
+  .more-btn:hover{color:var(--navy);}
+  .more-btn.open::after{content:" ▲";font-size:9px;}
+  .more-btn::after{content:" ▼";font-size:9px;}
+  .excel-note{
+    display:none;position:absolute;z-index:50;top:100%;right:0;width:340px;
+    background:#fffdf0;border:1px solid #d9cf9a;border-left:4px solid var(--accent);
+    border-radius:0 6px 6px 0;padding:14px 16px;margin-top:6px;
+    font-size:12.5px;line-height:1.6;color:#3a3320;text-align:left;
+    box-shadow:0 4px 16px rgba(27,42,65,.18);
+  }
+  .excel-note.open{display:block;}
+  .excel-note b{color:var(--navy);}
+  .excel-note hr{border:none;border-top:1px solid #e6dcae;margin:10px 0;}
+  @media (max-width:760px){
+    .two-col{grid-template-columns:1fr;}
+    .wrap{padding:0 16px 48px;}
+    header.masthead h1{font-size:24px;}
+    table{font-size:12.5px;}
+    .table-scroll{overflow-x:auto;}
+    .excel-note{position:static;width:auto;box-shadow:none;margin-top:8px;}
+  }
+  @media print{
+    body{background:#fff;font-size:11.5px;}
+    .more-btn{display:none;}
+    .excel-note{display:block;position:static;width:auto;box-shadow:none;font-size:9.5px;}
+    .card,.cand,.stat{box-shadow:none;break-inside:avoid;page-break-inside:avoid;}
+    .cand{page-break-inside:avoid;break-inside:avoid;}
+    header.masthead{background:var(--navy) !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .badge,.bar>span{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    h2.section{page-break-after:avoid;}
+    a{color:inherit;text-decoration:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">Laporan Analisa Kandidat — Rahasia / Internal</p>
+    <h1>Screening Teknis: Full Stack Engineer</h1>
+    <p class="sub">Klien: IBM (via PT Lintas Kreasi Indonesia) · Penempatan Onsite Jakarta · Kontrak 12 Bulan</p>
+    <div class="meta-strip">
+      <div>Tanggal Analisa<strong>21 Juli 2026</strong></div>
+      <div>Headcount<strong>4 orang</strong></div>
+      <div>Start Date<strong>15 Agustus 2026</strong></div>
+      <div>CV Diproses<strong>11 dari 11</strong></div>
+      <div>Gagal Dibaca<strong>0 file</strong></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<!-- ============ EXECUTIVE SUMMARY ============ -->
+<h2 class="section">01 — Ringkasan</h2>
+<p class="section-title">Executive Summary</p>
+
+<div class="stat-grid">
+  <div class="stat"><div class="num">11</div><div class="lbl">Total Kandidat</div></div>
+  <div class="stat"><div class="num">0</div><div class="lbl">Senior Engineer</div></div>
+  <div class="stat"><div class="num">1</div><div class="lbl">Middle Engineer</div></div>
+  <div class="stat"><div class="num">3</div><div class="lbl">Junior Engineer</div></div>
+  <div class="stat"><div class="num">7</div><div class="lbl">Not Match</div></div>
+  <div class="stat"><div class="num">40,4</div><div class="lbl">Skor Rata-rata</div></div>
+  <div class="stat"><div class="num">72</div><div class="lbl">Skor Tertinggi</div></div>
+</div>
+
+<div class="card">
+  <p><strong>Kualitas pool: di bawah ekspektasi untuk proyek yang butuh produktif langsung.</strong> Dari 11 CV, hanya 4 kandidat yang menembus ambang 55 dan tidak satu pun mencapai kualifikasi Senior Engineer. Masalah utamanya bukan kurangnya engineer bagus — beberapa kandidat jelas kompeten di bidangnya — melainkan <em>kombinasi</em> yang diminta JD ini sangat jarang di pool ini: Golang produksi <strong>dan</strong> Next.js/React produksi dalam satu orang.</p>
+  <p>Gap paling umum, berurutan: <strong>(1) Golang hanya klaim, bukan bukti.</strong> Enam kandidat mencantumkan Go di daftar skill, tetapi hanya dua yang bisa menunjukkan Go di deskripsi pekerjaan nyata (Yasir Alfarizi, Muhammad Zikri). Sisanya menaruh "Golang" di bagian Skills sementara seluruh riwayat proyeknya berjalan di Node.js, PHP, Python, atau .NET. <strong>(2) Polarisasi frontend vs backend.</strong> Kandidat dengan Go kuat (Yasir, Yopi) hampir tidak punya jejak React sama sekali; kandidat dengan Next.js kuat (Zulkifli, Hashfi, Orias) lemah di Go. <strong>(3) Empat kandidat bukan software engineer</strong> (IT support, dosen/peneliti AI, fresh graduate tanpa pengalaman coding produksi) dan tampaknya melamar tanpa membaca JD.</p>
+  <p>Konsekuensi praktisnya: <strong>tim tidak bisa diisi dengan 4 orang yang semuanya "plug-and-play".</strong> Rekomendasi di bawah menyusun kombinasi yang saling menambal — satu orang kuat Go untuk memegang backend, satu orang kuat React/Next untuk memegang frontend, dan dua orang generalis di tengah — dengan catatan eksplisit bahwa aturan gating memaksa sebagian besar tim masuk band Junior meskipun pengalaman kerja mereka lebih panjang dari itu.</p>
+</div>
+
+<!-- ============ REKOMENDASI TOP 4 ============ -->
+<h2 class="section">02 — Rekomendasi</h2>
+<p class="section-title">Top 4 Kandidat untuk 4 Headcount</p>
+
+<div class="card">
+  <p><strong>Komposisi yang disarankan: 1 Middle + 3 Junior.</strong> Tidak ada kandidat yang memenuhi syarat Senior Engineer (butuh skor ≥85, Golang ≥26, dan Frontend ≥21 sekaligus — tidak ada yang punya ketiganya). Karena itu, komposisi ini <strong>membutuhkan tech lead dari sisi PT LKI atau IBM</strong> untuk memegang arsitektur; empat orang ini bisa mengeksekusi, tapi belum ada yang bisa memimpin desain sistem Go-microservices dari nol.</p>
+
+  <div class="table-scroll">
+  <table class="team-table">
+    <thead>
+      <tr><th>Kandidat</th><th>Peran dalam Tim</th><th>Title</th><th class="num-cell">Skor</th><th>Range Gaji</th><th style="min-width:180px;">Catatan</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Muhammad Zikri C. M. Bismar</td>
+        <td>Full stack generalis — jembatan antar layer</td>
+        <td><span class="badge b-middle">Middle</span></td>
+        <td class="num-cell">70</td>
+        <td class="salary">Rp 11.000.000 – 12.500.000</td>
+        <td class="note-cell">Paling sesuai JD apa adanya — <strong>tidak perlu reposisi</strong>.<button class="more-btn" data-note="n-zikri">click for more detail</button><div class="excel-note" id="n-zikri"><b>Tidak perlu reposisi.</b> Satu-satunya kandidat yang benar-benar seimbang FE + BE (Go 19, Frontend 19) dan paling sesuai JD apa adanya. Pertahankan sebagai Full Stack Engineer.<hr><b>Potensi kenaikan:</b> Docker kini 1/8 karena tidak disebut sama sekali di CV, dan Next.js terakhir dipakai sekitar 2020. Jika keduanya terbukti di interview, skor naik ke kisaran 76–78 dan wajar digeser ke <b>Rp 13.000.000 – 14.000.000</b> — masih dalam batas maksimum Middle.<hr><b>Risiko tertinggi di pool:</b> latar ByteDance dan Tokopedia, gaji pasarnya jauh di atas Rp 14 juta. Prioritaskan approach paling awal sebelum dia dapat tawaran lain.</div></td>
+      </tr>
+      <tr>
+        <td>Zulkifli</td>
+        <td>Pemegang frontend Next.js/React + integrasi API</td>
+        <td><span class="badge b-junior">Junior*</span></td>
+        <td class="num-cell">72</td>
+        <td class="salary">Rp 9.500.000 – 10.000.000</td>
+        <td class="note-cell">Pertimbangkan reposisi → <strong>Senior Frontend Engineer</strong>.<button class="more-btn" data-note="n-zulkifli">click for more detail</button><div class="excel-note" id="n-zulkifli"><b>Masalahnya:</b> frontend terkuat di pool (23/25) tapi Golang hanya klaim di skill list, tidak muncul di satu pun dari tujuh proyeknya. Title tertahan gating, bukan karena senioritas — dia bukan engineer junior.<hr><b>Opsi A — reposisi jadi Senior Frontend Engineer:</b> paling jujur terhadap bukti di CV-nya. Usulan <b>Rp 15.000.000 – 17.000.000</b>.<hr><b>Opsi B — tetap Full Stack:</b> uji Go di interview. Bila terbukti pernah menulis service Go produksi (skor Go ≥18), gating gugur dan dia otomatis memenuhi syarat Middle Engineer — <b>Rp 12.000.000 – 13.500.000</b>. Ini kandidat dengan potensi kenaikan title terbesar di seluruh pool.<hr><b>Risiko:</b> 6 tahun pengalaman dengan jabatan Senior Software Engineer; besar kemungkinan menolak angka band Junior.</div></td>
+      </tr>
+      <tr>
+        <td>Moh. Yasir Alfarizi</td>
+        <td>Pemegang backend Go, microservices, dan desain database</td>
+        <td><span class="badge b-junior">Junior*</span></td>
+        <td class="num-cell">61</td>
+        <td class="salary">Rp 8.500.000 – 9.000.000</td>
+        <td class="note-cell"><strong>Sangat disarankan reposisi</strong> → Senior Backend Golang.<button class="more-btn" data-note="n-yasir">click for more detail</button><div class="excel-note" id="n-yasir"><b>Kasus reposisi paling mendesak di laporan ini.</b> Golang 27/30 tertinggi di pool tanpa pesaing dekat (5 tahun microservices gRPC di Telkomsigma), Database nilai penuh 12/12, Docker penuh 8/8 — tapi Frontend hanya 3/25 karena nol React dan nol Next.js. Gating frontend inilah yang menurunkannya ke Junior.<hr><b>Usulan kuat — reposisi jadi Senior Backend Engineer (Golang):</b> tanpa gating frontend, skornya setara band Senior. Usulan <b>Rp 16.000.000 – 18.000.000</b> (batas maksimum Senior Rp 18 juta).<hr><b>Jika slot tetap Full Stack:</b> angka Junior Rp 8,5–9 juta hampir pasti ditolak, apalagi dia perlu relokasi dari Bandung. Siapkan komponen biaya relokasi atau kos di luar gaji pokok.</div></td>
+      </tr>
+      <tr>
+        <td>O. Riastanjung (Orias Tanjung)</td>
+        <td>Full stack junior serba bisa + penopang containerization</td>
+        <td><span class="badge b-junior">Junior</span></td>
+        <td class="num-cell">66</td>
+        <td class="salary">Rp 9.000.000 – 9.500.000</td>
+        <td class="note-cell">Title sudah tepat; <strong>risiko negosiasi paling rendah</strong>.<button class="more-btn" data-note="n-orias">click for more detail</button><div class="excel-note" id="n-orias"><b>Tidak perlu reposisi.</b> Junior Engineer memang title yang tepat, dan ini satu-satunya kandidat rekomendasi di mana title tidak dipaksakan oleh gating — pengalaman relevannya memang baru 2–3 tahun.<hr><b>Nilai lebih untuk tim:</b> Docker + Kubernetes produksi (7/8), tertinggi kedua setelah Yasir. Cocok ditempatkan sebagai pendamping deployment dan containerization di samping perannya sebagai developer.<hr><b>Risiko gaji paling rendah</b> di antara empat rekomendasi — Rp 9–9,5 juta wajar secara pasar untuk levelnya. Fokuskan interview pada verifikasi klaim persentase kontribusi yang bertebaran di CV-nya.</div></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="4">Total biaya gaji per bulan (batas atas range)</td>
+        <td class="salary">Rp 41.000.000</td><td></td>
+      </tr>
+      <tr class="total-row">
+        <td colspan="4">Total biaya gaji 12 bulan</td>
+        <td class="salary">Rp 492.000.000</td><td></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted" style="margin-top:12px;">*Title dibatasi aturan gating (skor Golang &lt; 15), bukan karena pengalaman kerjanya junior. Lihat penjelasan di kartu masing-masing.</p>
+
+  <h4 style="margin:24px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">Alasan Pemilihan Kombinasi Ini</h4>
+  <p>Kombinasi ini dipilih karena <strong>saling menutup lubang, bukan karena keempatnya seragam kuat.</strong> Yasir adalah satu-satunya kandidat dengan Go produksi berskala enterprise sungguhan (5 tahun di Telkomsigma, microservices gRPC di OpenShift) — dia yang memegang kualitas backend. Zulkifli adalah kebalikannya: enam tahun React/Next.js produksi termasuk platform kementerian, dia yang memegang kualitas frontend. Zikri berada di tengah dan menjadi jembatan — dia satu-satunya yang benar-benar pernah mengerjakan React <em>dan</em> Go dalam satu platform (WMS TikTok Shop), sehingga paling siap melakukan review lintas layer. Orias adalah pelengkap dengan biaya termurah relatif kemampuannya: Next.js kuat, Docker/Kubernetes produksi, dan terbukti bisa mengirim proyek end-to-end sendirian.</p>
+  <p><strong>Risiko yang harus disadari:</strong> Zulkifli dan Orias harus dilatih Go dalam 4–6 minggu pertama, dan Yasir harus dilatih React. Untuk kontrak 12 bulan ini artinya sekitar satu bulan pertama produktivitas tim tidak akan penuh. Jika IBM menuntut seluruh tim langsung produktif di Go sejak minggu pertama, <strong>pool ini tidak mencukupi dan saya sarankan membuka sourcing tambahan</strong> daripada memaksakan 4 headcount dari daftar ini.</p>
+
+  <h4 style="margin:24px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">Kandidat Cadangan</h4>
+  <ul>
+    <li><strong>Yopi Puhun (skor 43 — Not Match untuk posisi ini).</strong> Bukan full stack engineer, tapi profil DevOps/platform-nya (OpenShift, ArgoCD, Helm, Jenkins, CI/CD terpusat) kuat. Layak dipertimbangkan bila IBM membuka slot DevOps/Platform Engineer, atau sebagai pengganti Yasir jika Yasir mundur — dengan catatan Go-nya juga harus diverifikasi.</li>
+    <li><strong>Hashfi Putra (skor 37 — Not Match untuk posisi ini).</strong> Frontend Next.js/TypeScript yang solid untuk usia karier ~4 tahun dan sudah memimpin fitur drag-and-drop builder. Nol Golang membuatnya tidak cocok untuk JD ini, tapi dia cadangan terbaik bila salah satu slot direposisi menjadi Frontend Engineer murni.</li>
+  </ul>
+</div>
+
+<!-- ============ TABEL PERBANDINGAN ============ -->
+<h2 class="section">03 — Perbandingan</h2>
+<p class="section-title">Tabel Perbandingan Seluruh Kandidat</p>
+
+<div class="card">
+<p class="muted" style="margin:0 0 14px;">Tabel dapat digeser ke samping pada layar kecil. Kolom <strong>CV</strong> menautkan langsung ke file PDF asli di Google Drive Anda — klik untuk mengunduh.</p>
+<div class="table-scroll">
+<table class="compare">
+  <thead>
+    <tr>
+      <th class="num-cell">#</th><th>Nama</th><th style="min-width:110px;">Skor</th><th>Title</th>
+      <th>Range Gaji</th><th class="num-cell">Exp</th>
+      <th class="num-cell">Go<br><span style="font-weight:400;">/30</span></th>
+      <th class="num-cell">FE<br><span style="font-weight:400;">/25</span></th>
+      <th class="num-cell">DB<br><span style="font-weight:400;">/12</span></th>
+      <th class="num-cell">Dckr<br><span style="font-weight:400;">/8</span></th>
+      <th class="num-cell">Cld<br><span style="font-weight:400;">/5</span></th>
+      <th>Status</th>
+      <th class="num-cell">CV</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="num-cell">1</td><td><strong>Zulkifli</strong></td>
+      <td><div class="score-inline"><b>72</b><div class="bar mid"><span style="width:72%"></span></div></div></td>
+      <td><span class="badge b-junior">Junior*</span></td>
+      <td class="salary" style="font-size:12.5px;">Rp 9,5 – 10 jt</td>
+      <td class="num-cell">6+</td>
+      <td class="num-cell">13</td><td class="num-cell">23</td><td class="num-cell">8</td><td class="num-cell">6</td><td class="num-cell">4</td>
+      <td>Rekomendasi</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1uHePcasPvhYILuuTmxFxC1gsonbTIQ0N">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">2</td><td><strong>Muhammad Zikri C. M. Bismar</strong></td>
+      <td><div class="score-inline"><b>70</b><div class="bar mid"><span style="width:70%"></span></div></div></td>
+      <td><span class="badge b-middle">Middle</span></td>
+      <td class="salary" style="font-size:12.5px;">Rp 11 – 12,5 jt</td>
+      <td class="num-cell">7</td>
+      <td class="num-cell">19</td><td class="num-cell">19</td><td class="num-cell">9</td><td class="num-cell">1</td><td class="num-cell">4</td>
+      <td>Rekomendasi</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1uTtDiLJ8vPqOpRuTgKAphp2qQm5gCRVT">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">3</td><td><strong>O. Riastanjung</strong></td>
+      <td><div class="score-inline"><b>66</b><div class="bar lo"><span style="width:66%"></span></div></div></td>
+      <td><span class="badge b-junior">Junior</span></td>
+      <td class="salary" style="font-size:12.5px;">Rp 9 – 9,5 jt</td>
+      <td class="num-cell">2–3</td>
+      <td class="num-cell">13</td><td class="num-cell">20</td><td class="num-cell">8</td><td class="num-cell">7</td><td class="num-cell">3</td>
+      <td>Rekomendasi</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1AkXOI55SkHWgK7XU4edUrBeDCKSJyDPb">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">4</td><td><strong>Moh. Yasir Alfarizi</strong></td>
+      <td><div class="score-inline"><b>61</b><div class="bar lo"><span style="width:61%"></span></div></div></td>
+      <td><span class="badge b-junior">Junior*</span></td>
+      <td class="salary" style="font-size:12.5px;">Rp 8,5 – 9 jt</td>
+      <td class="num-cell">5</td>
+      <td class="num-cell">27</td><td class="num-cell">3</td><td class="num-cell">12</td><td class="num-cell">8</td><td class="num-cell">1</td>
+      <td>Rekomendasi</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1sxY9TL8g9ziwaR2UIg7f_2xNlvPD2_wP">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">5</td><td>Yopi Puhun</td>
+      <td><div class="score-inline"><b>43</b><div class="bar no"><span style="width:43%"></span></div></div></td>
+      <td><span class="badge b-nomatch">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">15+</td>
+      <td class="num-cell">12</td><td class="num-cell">4</td><td class="num-cell">5</td><td class="num-cell">8</td><td class="num-cell">4</td>
+      <td>Cadangan (DevOps)</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=13ce--xGHpR67S1Ikmygy-8pHq6m5Auxp">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">6</td><td>Hashfi Putra</td>
+      <td><div class="score-inline"><b>37</b><div class="bar no"><span style="width:37%"></span></div></div></td>
+      <td><span class="badge b-nomatch">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">4</td>
+      <td class="num-cell">0</td><td class="num-cell">21</td><td class="num-cell">5</td><td class="num-cell">0</td><td class="num-cell">1</td>
+      <td>Cadangan (Frontend)</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1QkVSUF0kdwA1ojePeUsCWE2cnMPzD9KE">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">7</td><td>Rian Nugraha</td>
+      <td><div class="score-inline"><b>34</b><div class="bar no"><span style="width:34%"></span></div></div></td>
+      <td><span class="badge b-warn">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">15</td>
+      <td class="num-cell">0</td><td class="num-cell">10</td><td class="num-cell">7</td><td class="num-cell">0</td><td class="num-cell">0</td>
+      <td>Ditolak (gating)</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1DVSYw9jg99QE4yhqtXy59RZE5dRNTmei">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">8</td><td>Muhammad Zaini Rochman</td>
+      <td><div class="score-inline"><b>24</b><div class="bar no"><span style="width:24%"></span></div></div></td>
+      <td><span class="badge b-nomatch">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">0</td>
+      <td class="num-cell">0</td><td class="num-cell">8</td><td class="num-cell">7</td><td class="num-cell">0</td><td class="num-cell">1</td>
+      <td>Ditolak</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1lIKK9pDroDSNZI5vGWaVexXa-RxV4U19">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">9</td><td>Diah Arianti</td>
+      <td><div class="score-inline"><b>23</b><div class="bar no"><span style="width:23%"></span></div></div></td>
+      <td><span class="badge b-nomatch">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">n/a</td>
+      <td class="num-cell">0</td><td class="num-cell">1</td><td class="num-cell">4</td><td class="num-cell">6</td><td class="num-cell">2</td>
+      <td>Ditolak</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1spvtD8IQ3lUK9DtZPvRAlXMgbjQBEvhW">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">10</td><td>Muzaki Abdullah Irsyad</td>
+      <td><div class="score-inline"><b>11</b><div class="bar no"><span style="width:11%"></span></div></div></td>
+      <td><span class="badge b-nomatch">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">0</td>
+      <td class="num-cell">0</td><td class="num-cell">2</td><td class="num-cell">2</td><td class="num-cell">0</td><td class="num-cell">1</td>
+      <td>Ditolak</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=17mmnq6W4IxIv_pCdPOF_XSg9o8-RO0mw">PDF</a></td>
+    </tr>
+    <tr>
+      <td class="num-cell">11</td><td>Muhammad Bagus Ali Maksum</td>
+      <td><div class="score-inline"><b>3</b><div class="bar no"><span style="width:3%"></span></div></div></td>
+      <td><span class="badge b-nomatch">Not Match</span></td>
+      <td class="muted">—</td>
+      <td class="num-cell">0</td>
+      <td class="num-cell">0</td><td class="num-cell">0</td><td class="num-cell">1</td><td class="num-cell">0</td><td class="num-cell">0</td>
+      <td>Ditolak</td>
+      <td class="num-cell"><a class="cvlink" href="https://drive.google.com/uc?export=download&amp;id=1DEdD59iuNWaRpqbEahxHYxx0GdljMXkl">PDF</a></td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="muted" style="margin-top:14px;">Exp = total tahun pengalaman <em>relevan</em> (software engineering produksi), bukan total masa kerja. *Title dibatasi aturan gating. Catatan dan usulan repositioning untuk kandidat rekomendasi ada di bagian <strong>Top 4 Kandidat</strong> di atas.</p>
+</div>
+
+<!-- ============ DETAIL PER KANDIDAT ============ -->
+<h2 class="section">04 — Detail</h2>
+<p class="section-title">Analisa per Kandidat</p>
+
+<!-- ===== 1. ZULKIFLI ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>1. Zulkifli</h3>
+      <p class="contact">itsmezulkifli@gmail.com · +62 852 3077 6996 · Jakarta, Indonesia · zullstack.dev</p>
+      <p class="role">Senior Software Engineer, Technoverse (Feb 2025 – sekarang) · ~6 tahun pengalaman relevan</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">72</div><div class="of">/ 100</div>
+      <div><span class="badge b-junior">Junior Engineer*</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang (REST API &amp; microservices)</td><td class="num-cell">13</td><td class="num-cell">30</td><td><div class="bar lo"><span style="width:43%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">23</td><td class="num-cell">25</td><td><div class="bar hi"><span style="width:92%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">8</td><td class="num-cell">12</td><td><div class="bar mid"><span style="width:67%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">6</td><td class="num-cell">8</td><td><div class="bar mid"><span style="width:75%"></span></div></td></tr>
+        <tr><td>5. Cloud (AWS/GCP/Azure)</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">9</td><td class="num-cell">10</td><td><div class="bar hi"><span style="width:90%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">5</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 13/30 (titik lemah utama).</strong> Go muncul di daftar skill dengan detail yang meyakinkan: "Golang (Gin, Echo), gRPC, GORM", ditambah Testify di bagian testing. Tapi ketika saya telusuri seluruh riwayat pekerjaan dan tujuh Key Projects yang dia tulis, <em>tidak satu pun</em> menggunakan Go. Culminaite: "Next.js, Express.js, Node.js, MongoDB". IDBuild: sama. SAMAN: "Next.js, Express.js, REST API, SSE". Warnas: "Node.js/GraphQL backend". Satu-satunya sentuhan Go yang bisa saya verifikasi adalah peran non-koding di Hacktiv8 — dia mengawasi kurikulum track "Backend Golang", yaitu memastikan materi ajar selaras dengan standar industri, bukan membangun sistem Go. Ini persis definisi "klaim lemah" dalam aturan kualitas: skill ada di daftar skill, tidak pernah muncul di deskripsi pengalaman kerja.</p>
+    <p><strong>Frontend — 23/25 (nyaris sempurna).</strong> Di sini buktinya berlimpah dan konsisten selama enam tahun. Dua tahun penuh sebagai Senior Frontend Developer memimpin pengembangan React.js/Next.js/React Native lintas klien, membangun component library dan design system dengan Tailwind. Next.js dipakai di produksi nyata, bukan tutorial: SAMAN untuk Inspektorat Jenderal Kementerian Kebudayaan, landing page Warnas, Culminaite, dan IDBuild. TypeScript, Redux, dan state management tercantum dan didukung deskripsi proyek (HipmiGO: "React.js dan Redux untuk state management tingkat lanjut"). Saya menahan 2 poin karena CV tidak pernah menyebut App Router, SSR/SSG, atau strategi rendering secara eksplisit — jadi kedalaman Next.js modern belum terbukti.</p>
+    <p><strong>Database — 8/12.</strong> PostgreSQL dan MySQL muncul di skill dan di proyek nyata (RITJ Dashboard: "React.js, Express.js, REST API, PostgreSQL"). Tapi proyek-proyek terbarunya justru MongoDB (Culminaite, IDBuild). Tidak ada satu pun kalimat tentang desain skema, indexing, optimasi query, atau migrasi. Ini masuk kategori "CRUD via ORM saja".</p>
+    <p><strong>Docker 6/8, Cloud 4/5.</strong> Docker terbukti dipakai untuk deployment nyata, bukan sekadar disebut: di Warnas dia "menangani deployment dan infrastruktur di AWS (EC2, S3) dan VPS menggunakan Docker, Nginx, dan CI/CD pipelines". Tidak ada Kubernetes, jadi tidak dapat nilai penuh. Cloud dapat 4 karena AWS dan GCP benar-benar dioperasikan, tapi tidak ada sertifikasi.</p>
+    <p><strong>Full stack 9/10.</strong> Ini kekuatan terbesarnya dan alasan skornya tinggi. Warnas adalah bukti end-to-end yang jarang ditemui: dalam tim dua orang dia memiliki seluruh stack — CMS React.js, landing page Next.js, aplikasi mobile React Native iOS/Android, dan backend Node.js/GraphQL. Bukan dua peran terpisah di dua era, tapi satu produk utuh. Culminaite dan IDBuild dikerjakan solo dari nol hingga ada pelanggan berbayar.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Title dibatasi oleh aturan gating.</strong> Dengan skor total 72, secara pemetaan dia jatuh di band Middle Engineer (70–84), dan pengalaman 6 tahun lebih dari cukup. Namun aturan gating menyatakan: <em>skor Golang &lt; 15 → title maksimal Junior Engineer, berapa pun skor totalnya.</em> Skor Golang-nya 13. Karena itu titlenya turun menjadi Junior Engineer.</p>
+    <p>Saya ingin jujur bahwa ini terasa keras, dan alasannya perlu dipahami dengan benar: dia bukan engineer junior. Dia engineer senior <em>di stack yang berbeda dari yang diminta JD ini</em>. JD menempatkan "Strong Golang" sebagai inti peran dengan bobot terbesar, dan aturan gating ada justru untuk mencegah kandidat dengan frontend memukau lolos ke band Middle/Senior tanpa Go. Aturan ini saya terapkan apa adanya.</p>
+    <div class="infobox"><strong>Catatan untuk hiring manager:</strong> jika interview teknis membuktikan dia benar-benar pernah menulis service Go produksi (skor Golang naik ke ≥18), maka gating gugur dan dia otomatis memenuhi syarat Middle Engineer — skor 72, Golang ≥18, Frontend 23 semuanya terpenuhi. Ini kandidat dengan potensi kenaikan title terbesar di seluruh pool, dan saya sarankan interview-nya diprioritaskan.</div>
+
+    <h4>Alasan Gaji</h4>
+    <p>Range yang disarankan: <span class="salary">Rp 9.500.000 – Rp 10.000.000 gross/bulan.</span> Sebagai Junior Engineer, band-nya Rp 8–10 juta dengan batas maksimum Rp 10 juta. Skor 72 adalah skor tertinggi di seluruh pool dan berada jauh di ujung atas rentang Junior, sehingga penempatannya di puncak band sepenuhnya wajar — tidak ada alasan menaruhnya di bawah Rp 9,5 juta.</p>
+    <p>CV tidak mencantumkan ekspektasi gaji, jadi tidak ada peringatan selisih budget. <strong>Namun ini perlu diantisipasi:</strong> kandidat dengan 6 tahun pengalaman, jabatan Senior Software Engineer, dan portofolio proyek kementerian kemungkinan besar mengekspektasikan angka di atas Rp 10 juta. Bila hasil interview menaikkan skor Golang-nya, gaji bisa direvisi ke band Middle (Rp 11–14 juta) dalam batas maksimum Rp 14 juta. Jika Go-nya terbukti kosong dan dia menolak angka Junior, siapkan Hashfi Putra sebagai pengganti untuk slot frontend.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Frontend Next.js/React produksi terkuat di pool ini, konsisten selama 6 tahun</li>
+          <li>Bukti kepemilikan produk end-to-end sungguhan (Warnas, Culminaite, IDBuild)</li>
+          <li>Track record klien pemerintah tingkat kementerian dan aplikasi 10.000+ unduhan</li>
+          <li>Pengalaman memimpin tim, code review, dan menetapkan standar teknis</li>
+          <li>Domisili Jakarta — tidak ada risiko relokasi</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Golang tanpa bukti produksi sama sekali — gap paling kritikal terhadap JD</li>
+          <li>Tidak ada bukti desain skema, indexing, atau optimasi query relasional</li>
+          <li>Proyek terbaru bergeser ke MongoDB, menjauh dari PostgreSQL/MySQL</li>
+          <li>Tidak ada Kubernetes; Docker hanya untuk deployment sederhana</li>
+          <li>Notice period dan kesediaan kontrak 12 bulan tidak disebutkan di CV — perlu dikonfirmasi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Terdapat tumpang tindih pekerjaan yang perlu diklarifikasi. CV mencantumkan "Lead of Program Development &amp; Special Projects, Hacktiv8, Jan 2024 – Aug 2025" yang beririsan penuh dengan "Senior Frontend Developer, Technoverse, Jan 2023 – Feb 2025" dan "Senior Software Engineer, Technoverse, Feb 2025 – sekarang". Artinya dia memegang dua peran penuh waktu secara bersamaan selama kurang lebih 19 bulan. Ini bisa saja sah (satu peran paruh waktu atau kontrak), tetapi CV tidak menjelaskannya dan itu wajib dikonfirmasi — proyek ini onsite penuh waktu di Jakarta dan tidak boleh berbagi kapasitas.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>CV Anda mencantumkan Golang dengan framework Gin dan Echo serta GORM, tetapi tidak ada satu pun dari tujuh Key Projects yang memakai Go. Ceritakan satu service Go yang pernah Anda tulis sendiri: apa fungsinya, kenapa Go dan bukan Node.js, dan bagaimana Anda menstrukturkan package-nya?</li>
+      <li>Di Go, jelaskan bagaimana Anda menangani <code>context.Context</code> untuk timeout dan pembatalan request lintas beberapa panggilan microservice. Bagaimana ini berbeda dari cara Anda menangani hal serupa di Express.js?</li>
+      <li>SAMAN memakai Server-Sent Events untuk notifikasi fraud real-time. Kenapa SSE dan bukan WebSocket? Bagaimana Anda menangani reconnect dan pesan yang hilang saat koneksi putus?</li>
+      <li>Di IDBuild ada BOQ builder dengan auto-kalkulasi dan Gantt chart. Anda memakai MongoDB. Jika data itu harus dipindah ke PostgreSQL, bagaimana Anda merancang skema untuk relasi BOQ–item–produk, dan indeks apa yang Anda buat untuk query timeline Gantt?</li>
+      <li>CV Anda menunjukkan peran Hacktiv8 (Jan 2024 – Ags 2025) berjalan bersamaan dengan peran Technoverse. Bisa dijelaskan pembagian waktunya, dan konfirmasi bahwa mulai 15 Agustus 2026 Anda tersedia penuh waktu onsite di Jakarta selama 12 bulan?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 2. ZIKRI ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>2. Muhammad Zikri Cirrus Marquel Bismar</h3>
+      <p class="contact">zikrimarquel@gmail.com · linkedin.com/in/zikrimarquel · Jakarta, Indonesia</p>
+      <p class="role">Software Engineer, Web Platform — ByteDance Logistics (Mei 2024 – Mei 2026) · ~7 tahun pengalaman relevan</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">70</div><div class="of">/ 100</div>
+      <div><span class="badge b-middle">Middle Engineer</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang (REST API &amp; microservices)</td><td class="num-cell">19</td><td class="num-cell">30</td><td><div class="bar mid"><span style="width:63%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">19</td><td class="num-cell">25</td><td><div class="bar mid"><span style="width:76%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">9</td><td class="num-cell">12</td><td><div class="bar mid"><span style="width:75%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">1</td><td class="num-cell">8</td><td><div class="bar no"><span style="width:13%"></span></div></td></tr>
+        <tr><td>5. Cloud (AWS/GCP/Azure)</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">9</td><td class="num-cell">10</td><td><div class="bar hi"><span style="width:90%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">5</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 19/30.</strong> Ini satu dari hanya dua kandidat yang bisa saya verifikasi menulis Go di lingkungan produksi, bukan di daftar skill. Buktinya spesifik: di Tokopedia &amp; GoTo Logistics dia "merancang modul autentikasi berbasis Go yang terintegrasi dengan Auth0". Itu kalimat konkret di deskripsi pekerjaan, bukan klaim. Tapi saya tidak bisa memberi nilai lebih tinggi karena buktinya berhenti di situ — satu modul autentikasi. Tidak ada penyebutan membangun beberapa microservice Go, gRPC, atau arsitektur backend Go berskala. Untuk peran yang JD-nya menaruh "Strong Golang" sebagai inti, ini masih di tengah rentang "1–3 tahun Go produksi", bukan ujung atasnya.</p>
+    <p><strong>Frontend — 19/25.</strong> React-nya kelas berbeda dari kandidat lain karena skalanya nyata dan terukur: "mengoptimalkan metrik core web vital di seluruh aplikasi logistik, termasuk antarmuka berbasis React untuk Transport, Order, dan Hub Management Systems" yang melayani 100.000+ paket harian di ID, UK, dan US. Dia juga mengoptimalkan rendering React Native hingga waktu muat turun 50% menurut metrik NewRelic — ini profil engineer yang mengerti performa, bukan hanya merakit komponen. <strong>Yang menahan skornya adalah Next.js.</strong> Next.js hanya muncul sekali, di peran 2019–2020 di PT Karya Tata Bangsa (dashboard akuisisi pasar untuk Telkom). Selama enam tahun terakhir di Swift, Tokopedia, dan ByteDance, tidak ada Next.js sama sekali. Ini persis kategori "React kuat tapi Next.js minim".</p>
+    <p><strong>Database — 9/12.</strong> Buktinya tidak langsung tapi ada dan cukup meyakinkan: dia "merancang platform web WMS yang mendukung multi-tenancy untuk memastikan isolasi data antar fasilitas gudang" — itu keputusan desain skema tingkat arsitektur, bukan CRUD. Dia juga "merancang ulang body respons API dengan data terindeks" dan melakukan "integrasi Oracle PL/SQL". Yang hilang: tidak ada penyebutan PostgreSQL atau MySQL secara eksplisit, padahal JD menyebut keduanya.</p>
+    <p><strong>Docker — 1/8 (kelemahan terbesar).</strong> Kata "Docker" tidak muncul sama sekali di CV — tidak di skill, tidak di deskripsi proyek. Ini mengejutkan untuk engineer ByteDance dan kemungkinan besar karena platform internal mereka mengabstraksi containerization dari engineer produk. Saya tidak boleh berasumsi dia menguasainya hanya karena "pasti pernah pakai"; sesuai aturan, yang tidak tertulis tidak dinilai. Nilai 1 saya berikan karena deployment ke GCP secara implisit melibatkan container, tapi ini harus diverifikasi di interview.</p>
+    <p><strong>Full stack 9/10, Track record 5/5.</strong> Dia mengerjakan frontend React, mobile React Native, backend Go, dan bahkan aplikasi desktop Tauri — semuanya di dalam satu produk WMS yang sama. Itu definisi full stack end-to-end yang sesungguhnya, bukan dua peran terpisah. Track record-nya juga yang terbaik di pool: ByteDance, Tokopedia, GoTo, dengan dampak terukur (tiket support turun 15% per bulan, waktu render turun 50%) dan progresi karier yang mulus tanpa job hopping.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Middle Engineer.</strong> Skor 70 tepat berada di ambang bawah band Middle (70–84). Syarat tambahan terpenuhi: Golang 19 (≥18 ✓) dan Frontend 19 (≥14 ✓). Tidak ada aturan gating yang berlaku — Golang 19 di atas ambang 15, Frontend 19 di atas ambang 12.</p>
+    <p>Pengalamannya ~7 tahun, lebih panjang dari rentang 3–5 tahun yang biasanya menyertai Middle. Tapi title tidak bisa naik ke Senior karena Senior mensyaratkan skor ≥85, Golang ≥26, dan Frontend ≥21 — dia tidak memenuhi ketiganya. Yang menahannya bukan kualitas engineering, melainkan <em>kecocokan spesifik dengan stack JD ini</em>: Go-nya baru satu modul, Next.js-nya sudah enam tahun tidak disentuh, dan Docker tidak terbukti. Ini contoh baik dari perbedaan antara "engineer bagus" dan "engineer yang tepat untuk JD ini".</p>
+    <div class="notebox">Dia adalah satu-satunya kandidat yang saya beri title Middle, dan dia mendapatkannya bukan karena skornya tertinggi (Zulkifli 72 lebih tinggi), tetapi karena skornya <strong>terdistribusi</strong> — Go 19 dan Frontend 19 keduanya melewati ambang gating. Zulkifli tumpul di satu sisi; Zikri seimbang. Untuk proyek 12 bulan yang butuh orang lintas layer, keseimbangan ini bernilai lebih.</div>
+
+    <h4>Alasan Gaji</h4>
+    <p>Range yang disarankan: <span class="salary">Rp 11.000.000 – Rp 12.500.000 gross/bulan.</span> Band Middle Engineer adalah Rp 11–14 juta dengan batas maksimum Rp 14 juta. Skor 70 berada tepat di titik terbawah rentang Middle (70–84), sehingga penempatannya <strong>di bagian bawah band</strong> — bukan di tengah, apalagi di puncak.</p>
+    <p>CV tidak mencantumkan ekspektasi gaji maupun notice period. <strong>Peringatan realistis:</strong> engineer dengan latar belakang ByteDance dan Tokopedia biasanya bergaji jauh di atas Rp 14 juta di pasar. Ada kemungkinan nyata dia menolak angka ini. Meski begitu, saya tidak boleh menyarankan angka di atas batas maksimum band dengan alasan apa pun. Jika negosiasi buntu, opsi yang tersedia adalah menaikkannya ke ujung atas band Middle (Rp 14 juta) — tetap dalam pedoman — dan menggeser Orias atau Yasir ke angka lebih rendah untuk menjaga total anggaran tim.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Satu-satunya kandidat dengan bukti React <em>dan</em> Go di produksi dalam satu platform</li>
+          <li>Pengalaman skala nyata: 100.000+ paket/hari lintas tiga negara</li>
+          <li>Mengerti performa secara terukur (core web vitals, render time −50%, tiket support −15%)</li>
+          <li>Track record perusahaan tier-1 (ByteDance, Tokopedia, GoTo) dengan karier stabil</li>
+          <li>Pengalaman mentoring (GoTo Impact Foundation, Bangkit Academy) — berguna untuk menopang anggota junior</li>
+          <li>Domisili Jakarta; kontrak ByteDance berakhir Mei 2026 sehingga kemungkinan besar available</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Docker sama sekali tidak disebutkan — risiko nyata untuk tim yang butuh containerization</li>
+          <li>Next.js terakhir dipakai sekitar 2020; kemungkinan besar belum familiar App Router</li>
+          <li>Go terbatas pada satu modul autentikasi, bukan arsitektur microservices penuh</li>
+          <li>PostgreSQL/MySQL tidak disebut eksplisit; pengalaman DB tampak Oracle-sentris</li>
+          <li>Risiko ekspektasi gaji jauh di atas budget Middle</li>
+          <li>Notice period tidak disebutkan — perlu dikonfirmasi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Tidak ada red flag serius. Satu catatan minor: CV mencantumkan "Telkom University, Bachelor of Computer Science, 2019" sementara pengalaman kerja pertamanya dimulai Februari 2019 dan magang Tech in Asia pada Juni 2018 — ini konsisten dan wajar, bukan inkonsistensi. Perlu diperiksa: masa kerja ByteDance ditulis berakhir "Mei 2026", yang berarti dia kemungkinan sedang tidak bekerja saat ini; alasan berakhirnya kontrak layak ditanyakan.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>CV Anda menyebut modul autentikasi berbasis Go dengan Auth0. Jelaskan arsitekturnya: bagaimana validasi token dilakukan, bagaimana Anda menangani refresh token, dan concurrency pattern Go apa yang Anda pakai di situ?</li>
+      <li>Docker sama sekali tidak muncul di CV Anda. Bagaimana aplikasi yang Anda bangun dikemas dan di-deploy di ByteDance dan Tokopedia? Pernahkah Anda menulis Dockerfile atau docker-compose sendiri?</li>
+      <li>Next.js terakhir terlihat di CV Anda sekitar 2019–2020 di proyek Telkom. Apakah Anda mengikuti perkembangan App Router, Server Components, dan Server Actions? Kapan Anda memilih SSR dibanding SSG dibanding client-side rendering?</li>
+      <li>Anda merancang WMS multi-tenant dengan isolasi data antar gudang. Bagaimana isolasi itu diimplementasikan di level database — skema terpisah, kolom tenant_id, atau row-level security? Apa trade-off yang Anda pertimbangkan?</li>
+      <li>Anda menurunkan waktu muat 50% dengan "merancang ulang body respons API dengan data terindeks". Jelaskan bentuk respons sebelum dan sesudah, dan bagaimana Anda mengukur bahwa perbaikannya benar 50%.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 3. ORIAS ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>3. O. Riastanjung (Orias Tanjung)</h3>
+      <p class="contact">oriastan999@gmail.com · +62 822 6972 7779 · Jakarta Selatan, DKI Jakarta · github.com/oriastanjung</p>
+      <p class="role">Software Engineer, Quantum Teknologi Nusantara (Okt 2024 – sekarang) · ~2–3 tahun pengalaman relevan</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">66</div><div class="of">/ 100</div>
+      <div><span class="badge b-junior">Junior Engineer</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang (REST API &amp; microservices)</td><td class="num-cell">13</td><td class="num-cell">30</td><td><div class="bar lo"><span style="width:43%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">20</td><td class="num-cell">25</td><td><div class="bar mid"><span style="width:80%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">8</td><td class="num-cell">12</td><td><div class="bar mid"><span style="width:67%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">7</td><td class="num-cell">8</td><td><div class="bar hi"><span style="width:88%"></span></div></td></tr>
+        <tr><td>5. Cloud (AWS/GCP/Azure)</td><td class="num-cell">3</td><td class="num-cell">5</td><td><div class="bar mid"><span style="width:60%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">7</td><td class="num-cell">10</td><td><div class="bar mid"><span style="width:70%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 13/30.</strong> Pola yang sama dengan Zulkifli: Go tercantum rapi di skill ("Go", "Go Fiber, Gin"), tetapi ketika ditelusuri ke pekerjaan nyata, seluruh stack produksinya adalah tRPC/Bun, NestJS, FastAPI, RemixJS, dan Express.js. Satu-satunya Go yang bisa saya verifikasi adalah proyek personal: "E-commerce API (Go) — Go Fiber, PostgreSQL, Cloudinary" dengan RBAC, JWT auth, dan integrasi pembayaran. Itu proyek yang bagus untuk ukuran side project dan menunjukkan dia setidaknya benar-benar bisa menulis Go — tapi rubrik menempatkan "Go hanya di side project" pada rentang 10–17.</p>
+    <p><strong>Frontend — 20/25.</strong> Ini kekuatannya. Next.js muncul berulang dan konkret: di SORE Pixel Crafters dia "mengirimkan fitur produksi di frontend (React, Next.js)" dengan integrasi Midtrans, OAuth, dan optimasi SEO; di proyek personal Seeker Job dan Vacacity dia memakai Next.js + Prisma + PostgreSQL. Di Quantum, stack frontend hariannya RemixJS, ReactJS, NuxtJS, ShadcnUI, TailwindCSS — luas dan modern, dengan TypeScript sebagai bahasa utama. Yang menahan nilainya: keluasannya justru mengurangi kedalaman. Dia menyentuh Next.js, Remix, Nuxt, dan Vue sekaligus, dan tidak ada satu pun kalimat yang menunjukkan penguasaan mendalam atas App Router, strategi caching, atau arsitektur state management berskala.</p>
+    <p><strong>Docker — 7/8 (tertinggi kedua di pool).</strong> Ini pembeda nyata dari kandidat lain di level yang sama. Docker dan Kubernetes muncul bukan di skill list saja, tapi di deskripsi proyek produksi: Nexius "di-deploy dengan Docker dan Kubernetes", Qompass dibangun dengan "Docker, Kubernetes" untuk klien pemerintah, CMC memakai "GCP, Docker". Untuk engineer 2–3 tahun, orkestrasi container di produksi adalah pencapaian yang tidak biasa.</p>
+    <p><strong>Database 8/12, Cloud 3/5.</strong> PostgreSQL, MySQL, MongoDB, dan Qdrant semuanya ada, hampir selalu melalui Prisma ORM. Tidak ada bukti desain skema, indexing, atau tuning query — CRUD via ORM. Cloud dapat 3 karena GCP benar-benar dipakai untuk deployment CMC, tapi tidak ada sertifikasi dan tidak ada AWS/Azure.</p>
+    <p><strong>Full stack 7/10, Track record 4/5.</strong> Klaim kepemilikan end-to-end-nya kuat — Qompass dibangun "100% ownership" dari nol termasuk backend tRPC, RabbitMQ, dan vector search. Klien pemerintahnya juga serius (Kejaksaan Agung, BIN). Yang membatasi nilainya adalah jam terbang: 2+ tahun produksi (mulai Juli 2023 paruh waktu, Oktober 2024 penuh waktu). Untuk proyek 12 bulan yang butuh langsung produktif, kedalaman pengalamannya belum setara Zulkifli atau Zikri.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Junior Engineer — dibatasi dua aturan sekaligus.</strong> Pertama, skor totalnya 66 memang jatuh di band Junior (55–69) secara alami. Kedua, bahkan seandainya skornya lebih tinggi, dua gating akan tetap menahannya: skor Golang 13 &lt; 15 (title maksimal Junior) dan pengalaman relevan di bawah 3 tahun (title maksimal Junior). Jadi Junior Engineer di sini konsisten dari tiga arah dan tidak ada ambiguitas.</p>
+    <p>Perlu ditegaskan bahwa Junior di sini bukan penilaian negatif. Untuk engineer dengan 2–3 tahun pengalaman, skor 66 sangat baik — dia mengungguli Yasir yang punya 5 tahun dan Rian yang punya 15 tahun. Dia diposisikan sebagai kandidat dengan trajectory tercepat di pool ini.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Range yang disarankan: <span class="salary">Rp 9.000.000 – Rp 9.500.000 gross/bulan.</span> Band Junior adalah Rp 8–10 juta dengan batas maksimum Rp 10 juta. Skor 66 berada di bagian atas rentang Junior (55–69) tapi sedikit di bawah Zulkifli (72), sehingga penempatannya di bagian atas-tengah band — di bawah Zulkifli, di atas Yasir.</p>
+    <p>CV tidak mencantumkan ekspektasi gaji, sehingga tidak ada peringatan selisih budget. Angka ini juga wajar secara pasar untuk engineer 2–3 tahun di Jakarta, sehingga risiko penolakan lebih rendah dibanding dua kandidat di atasnya. Bila dia menunjukkan Go yang lebih kuat dari yang tertulis saat interview, skor bisa naik tetapi title tetap tertahan Junior karena batas pengalaman &lt;3 tahun — artinya gaji tetap maksimal Rp 10 juta.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Docker + Kubernetes di produksi — satu-satunya kandidat rekomendasi selain Yasir yang punya ini</li>
+          <li>Next.js dan React modern dengan TypeScript, ShadcnUI, Tailwind</li>
+          <li>Bukti kepemilikan proyek dari nol hingga produksi (Qompass, SICERDIK)</li>
+          <li>Klien pemerintah tingkat lembaga (Kejaksaan Agung, BIN)</li>
+          <li>Setidaknya pernah menulis REST API Go sungguhan (Go Fiber + PostgreSQL + JWT)</li>
+          <li>Domisili Jakarta Selatan, IPK 3,79 dan tercatat sebagai lulusan terbaik angkatannya</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Go hanya di proyek personal, belum pernah dipakai di lingkungan produksi</li>
+          <li>Pengalaman relevan baru 2–3 tahun — butuh mentoring, bukan orang yang bisa dititipi arsitektur</li>
+          <li>Stack terlalu melebar (Remix, Nuxt, Vue, NestJS, FastAPI, .NET MAUI) — risiko dangkal di banyak tempat</li>
+          <li>Database hanya melalui ORM; tidak ada bukti optimasi query atau desain indeks</li>
+          <li>Notice period dan kesediaan kontrak 12 bulan tidak disebutkan — perlu dikonfirmasi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> CV ini padat dengan klaim persentase kontribusi yang tidak lazim dan sulit diverifikasi — "Drove 40% of implementation", "Delivered 50% of Nexius platform", "Built 50% of CMC features", "Contributed 25% of QuantumOps", "handling 75%+ of all client projects". Angka-angka ini terkesan presisi tapi tidak ada dasar pengukurannya. Ditambah klaim "7 concurrent projects" secara bersamaan untuk engineer 2 tahun, ini pola CV yang cenderung melebihkan. Bukan berarti bohong, tapi <strong>setiap klaim ini harus diuji spesifik saat interview</strong>, bukan diterima apa adanya. Bahasa CV-nya juga sangat superlatif ("Obsessed with", "Thrives in high-velocity") yang khas CV yang di-polish berlebihan.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>Anda menulis "Delivered 50% of Nexius platform". Bagian mana persisnya yang Anda kerjakan sendiri, siapa yang mengerjakan sisanya, dan bagaimana Anda mengukur bahwa porsinya 50%?</li>
+      <li>Go Anda hanya muncul di proyek personal E-commerce API. Tunjukkan bagaimana Anda menstrukturkan project Go itu — bagaimana Anda mengorganisir handler, service, dan repository, dan bagaimana Anda menangani error di Go dibanding di NestJS?</li>
+      <li>Qompass Anda klaim dibangun 100% sendiri dengan tRPC, Bun, RabbitMQ, Qdrant, dan RAG untuk Kejaksaan Agung dan BIN. Bagaimana Anda memastikan keamanan data untuk klien seperti itu, dan bagaimana RabbitMQ dipakai — pola apa, queue apa saja?</li>
+      <li>Anda deploy Nexius dan Qompass dengan Kubernetes. Jelaskan manifest yang Anda tulis: berapa replika, bagaimana Anda mengatur resource limit, liveness/readiness probe, dan bagaimana Anda menangani rolling update yang gagal?</li>
+      <li>Anda memakai Prisma di hampir semua proyek. Kapan Anda pernah harus keluar dari ORM dan menulis SQL mentah, dan apa masalah performa yang mendorong keputusan itu?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 4. YASIR ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>4. Moh. Yasir Alfarizi</h3>
+      <p class="contact">yasiralfarizi@gmail.com · 0852 2235 6091 · Bandung, Jawa Barat · linkedin.com/in/moh-yasir-alfarizi</p>
+      <p class="role">Back-end Developer, PT Sigma Cipta Caraka / Telkomsigma (Agu 2021 – sekarang) · ~5 tahun pengalaman relevan</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">61</div><div class="of">/ 100</div>
+      <div><span class="badge b-junior">Junior Engineer*</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang (REST API &amp; microservices)</td><td class="num-cell">27</td><td class="num-cell">30</td><td><div class="bar hi"><span style="width:90%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">3</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:12%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">12</td><td class="num-cell">12</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">8</td><td class="num-cell">8</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>5. Cloud (AWS/GCP/Azure)</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">3</td><td class="num-cell">10</td><td><div class="bar no"><span style="width:30%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">5</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">2</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:40%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 27/30 (tertinggi di seluruh pool, dengan selisih jauh).</strong> Ini satu-satunya CV di mana Go bukan klaim melainkan tulang punggung karier. Lima tahun berturut-turut di Telkomsigma sejak Agustus 2021, dan setiap proyek yang dia daftarkan menyebut Go secara spesifik dengan konteks: NPRM ("membangun sistem berbasis microservices dengan prinsip clean architecture", "sistem event-driven menggunakan Kafka"), PREMIS ("arsitektur microservices dengan RESTful API, orkestrasi container di OpenShift", "kode Go yang scalable dan testable"), POB Management ("arsitektur microservices menggunakan protokol gRPC untuk komunikasi antar-service"). Ini bukan seseorang yang menaruh Go di skill list — ini seseorang yang membangun sistem billing dan revenue management Telkom di atas Go selama lima tahun. Saya menahan 3 poin hanya karena tidak ada bukti kepemimpinan arsitektur tingkat sistem atau angka skala (jumlah request, throughput).</p>
+    <p><strong>Frontend — 3/25 (kelemahan yang menentukan).</strong> Di sini CV-nya kosong. Tidak ada React. Tidak ada Next.js. Tidak ada TypeScript. Satu-satunya jejak frontend adalah "Javascript" yang tercantum di baris Programming Language, dan kursus freeCodeCamp "JavaScript Algorithms and Data Structures" tahun 2020 yang isinya variabel, percabangan, dan perulangan — materi pemula. Deskripsi pekerjaannya justru menegaskan pemisahan peran: dia "bekerja erat dengan frontend developer", artinya frontend dikerjakan orang lain. Sesuai rubrik, ini kategori 0–6.</p>
+    <p><strong>Database — 12/12 (nilai penuh, satu-satunya di pool).</strong> Buktinya tepat sasaran terhadap yang diminta rubrik: dia "membuat dan memelihara migrasi database yang kompleks, mengembangkan query SQL yang dioptimasi, dan terus memperbaiki performa query melalui profiling dan indexing". Itu persis definisi 10–12: desain skema, optimasi query, indexing, migrasi. Dia juga menangani PostgreSQL, Oracle, MySQL, dan Redis secara paralel di sistem produksi Telkom, plus mendefinisikan struktur database dari nol di proyek NPRM.</p>
+    <p><strong>Docker — 8/8 (nilai penuh).</strong> Docker, Kubernetes, OpenShift, dan GitLab CI/CD semuanya muncul di deskripsi proyek nyata, bukan skill list: "membuat dan memelihara CI/CD pipeline di GitLab, memungkinkan build dan deployment otomatis di berbagai service", dengan orkestrasi container di OpenShift. Ini level operasional, bukan sekadar menjalankan container untuk development.</p>
+    <p><strong>Cloud 1/5, Full stack 3/10.</strong> Cloud publik tidak ada sama sekali — seluruh infrastrukturnya OpenShift on-premise milik Telkom. Sertifikasi Google Cybersecurity 2025 bukan sertifikasi cloud infrastructure, jadi tidak dihitung. Full stack dapat 3 karena dia murni backend; tidak ada satu pun proyek di mana dia mengerjakan FE dan BE sekaligus.</p>
+    <p><strong>Logistik 2/5.</strong> Berdomisili di Bandung, bukan Jabodetabek. Proyek ini onsite penuh di Jakarta selama 12 bulan, sehingga dia perlu relokasi — biaya dan risiko nyata yang harus dibicarakan sejak awal.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Junior Engineer — dan ini adalah hasil gating yang paling terasa janggal di seluruh laporan ini, sehingga perlu saya jelaskan terbuka.</strong> Aturan gating menyatakan: skor Frontend &lt; 12 → title maksimal Junior Engineer. Skor Frontend-nya 3. Karena itu, meskipun dia adalah backend engineer Golang terkuat di pool ini dengan lima tahun pengalaman enterprise di Telkom, titlenya turun ke Junior.</p>
+    <p>Skor totalnya 61 juga secara independen jatuh di band Junior (55–69), jadi kedua jalur menghasilkan kesimpulan yang sama. Dia juga <em>tidak</em> masuk Not Match, karena aturan Not Match otomatis hanya berlaku bila Golang &lt; 10 <em>dan</em> Frontend &lt; 12 — Golang-nya 27, jauh di atas ambang.</p>
+    <div class="notebox"><strong>Rekomendasi jujur kepada hiring manager:</strong> title "Junior Engineer" untuk orang ini menyesatkan jika dibaca tanpa konteks. Yang sebenarnya terjadi adalah <strong>ketidakcocokan peran, bukan kekurangan senioritas</strong>. Jika PT LKI bisa menegosiasikan dengan IBM agar satu dari empat slot direposisi sebagai <em>Backend Engineer (Golang)</em> alih-alih Full Stack, Yasir akan menjadi kandidat terkuat di seluruh pool untuk slot itu dan layak masuk band Senior. Selama JD-nya tetap Full Stack, penilaian ini tetap seperti apa adanya.</div>
+
+    <h4>Alasan Gaji</h4>
+    <p>Range yang disarankan: <span class="salary">Rp 8.500.000 – Rp 9.000.000 gross/bulan.</span> Band Junior adalah Rp 8–10 juta dengan batas maksimum Rp 10 juta. Skor 61 berada di bagian bawah-tengah rentang Junior (55–69), sehingga penempatannya di bagian bawah band — di bawah Orias (66) dan Zulkifli (72).</p>
+    <p>CV tidak mencantumkan ekspektasi gaji maupun notice period. <strong>Peringatan besar:</strong> secara pasar, backend Golang dengan lima tahun pengalaman di Telkomsigma bernilai jauh di atas Rp 9 juta, dan kemungkinan penolakan sangat tinggi — terutama karena dia juga harus relokasi dari Bandung ke Jakarta, yang menambah biaya hidup pribadi. Saya tidak boleh menyarankan angka di atas band Junior selama titlenya Junior. Konsekuensinya jelas: <strong>jika slotnya tidak direposisi menjadi Backend Engineer, kemungkinan besar kandidat ini akan hilang.</strong> Bila slot direposisi dan skor frontend tidak lagi menjadi gating, dia masuk band Senior (Rp 15–18 juta) — masih dalam batas maksimum Rp 18 juta.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Golang produksi 5 tahun di sistem enterprise Telkom — terkuat di pool, tanpa pesaing dekat</li>
+          <li>Microservices sungguhan: gRPC, REST, clean architecture, event-driven dengan Kafka</li>
+          <li>Database sempurna: migrasi kompleks, optimasi query, indexing, profiling, multi-engine</li>
+          <li>Docker, Kubernetes, OpenShift, GitLab CI/CD di level operasional</li>
+          <li>Observability matang: OpenTelemetry, Grafana, Prometheus, distributed tracing</li>
+          <li>Karier stabil tanpa job hopping; domain finansial/billing yang relevan untuk klien enterprise</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Nol React, nol Next.js, nol TypeScript — tidak memenuhi separuh JD</li>
+          <li>Bukan full stack; sepanjang karier selalu ada frontend developer terpisah</li>
+          <li>Tidak ada cloud publik (AWS/GCP/Azure); seluruhnya OpenShift on-premise</li>
+          <li>Domisili Bandung — perlu relokasi untuk onsite Jakarta 12 bulan</li>
+          <li>Risiko ekspektasi gaji jauh di atas band Junior yang ditetapkan gating</li>
+          <li>Notice period tidak disebutkan; masih aktif bekerja di Telkomsigma</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Ada inkonsistensi tanggal yang perlu diklarifikasi. CV mencantumkan bekerja sebagai Customer Service di CV. Tiger Semesta dari Juni 2017 hingga Juni 2021, sementara pendidikan S1 di Universitas Negeri Malang tercatat Agustus 2015 – Januari 2021 dan magang di Telkom Kandatel Sumbawa pada Mei–Juli 2018. Tiga hal berjalan bersamaan selama beberapa tahun. Ini mungkin sah (kuliah sambil bekerja), tapi tidak dijelaskan. Catatan kedua: peran 2017–2021 adalah Customer Service, bukan peran teknis — artinya karier engineering-nya baru dimulai Agustus 2021, sehingga total pengalaman relevan adalah 5 tahun, bukan "over 4 years" seperti klaim ringkasan CV maupun lebih dari itu.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>JD ini mensyaratkan Next.js dan React sebagai bagian wajib. CV Anda tidak memuat keduanya. Bagaimana rencana Anda menutup gap itu dalam 4–6 minggu, dan apakah Anda pernah membaca atau menulis kode React sama sekali?</li>
+      <li>Di POB Management Anda memakai gRPC antar-service, sementara di PREMIS memakai REST. Apa pertimbangan yang membuat Anda memilih salah satunya, dan bagaimana Anda menangani versioning kontrak gRPC saat service berkembang?</li>
+      <li>Anda menyebut "profiling dan indexing" untuk memperbaiki performa query. Ceritakan satu kasus konkret: query apa yang lambat, bagaimana Anda menemukannya, indeks apa yang Anda tambahkan, dan berapa perbaikannya?</li>
+      <li>Anda membangun sistem event-driven dengan Kafka di NPRM. Bagaimana Anda menangani duplikasi pesan dan memastikan idempotensi di sisi consumer Go?</li>
+      <li>Posisi ini onsite penuh di Jakarta selama 12 bulan mulai 15 Agustus 2026, sementara Anda berdomisili di Bandung dan masih aktif di Telkomsigma. Apakah Anda bersedia relokasi, dan berapa notice period Anda?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 5. YOPI ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>5. Yopi Puhun</h3>
+      <p class="contact">yopipuhunjaya@gmail.com · +62 857 2267 0197 · Jakarta, Indonesia · github.com/yovie</p>
+      <p class="role">DevOps Engineer, PT Infosys Solusi Terpadu (2024 – sekarang) · 15+ tahun karier, backend/DevOps</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">43</div><div class="of">/ 100</div>
+      <div><span class="badge b-nomatch">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">12</td><td class="num-cell">30</td><td><div class="bar lo"><span style="width:40%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">4</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:16%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">5</td><td class="num-cell">12</td><td><div class="bar no"><span style="width:42%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">8</td><td class="num-cell">8</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">2</td><td class="num-cell">10</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 12/30.</strong> "Golang" muncul di baris pertama Core Skills bersama Node.js, Java, Python, C, dan C++. Tapi ketika saya baca seluruh Career Summary — DevOps Engineer 2024–sekarang, Software Engineer 2018–2023, Software Developer 2010–2017 — tidak ada satu pun pencapaian yang menyebut Go. Yang disebut adalah Nexus, Jenkins, ArgoCD, Helm, Horizontal Pod Autoscaling, ConfigMap ke Secret, dan pipeline CI/CD. Skill list mencantumkan enam bahasa sekaligus tanpa satu pun didukung deskripsi proyek, yang justru melemahkan kredibilitas semuanya.</p>
+    <p><strong>Frontend — 4/25.</strong> Angular disebut sekali di paragraf Professional Profile ("Proficient in ... Angular") dan tidak pernah muncul lagi di mana pun. Tidak ada React, tidak ada Next.js, tidak ada JavaScript modern. Rubrik menempatkan "framework lain saja" di rentang 7–13, tapi karena Angular pun tidak didukung bukti apa pun di deskripsi kerja, nilainya turun ke 4.</p>
+    <p><strong>Database — 5/12.</strong> Tidak ada penyebutan MySQL atau PostgreSQL sama sekali. Yang ada adalah Pentaho Data Integration, Talend, dan inisiatif data warehousing — pekerjaan ETL, bukan desain skema OLTP. Nilai 5 diberikan karena ETL dan data warehouse jelas melibatkan SQL, tapi tidak ada bukti optimasi query atau indexing.</p>
+    <p><strong>Docker 8/8 dan Cloud 4/5 adalah kekuatan aslinya.</strong> OpenShift (OCP &amp; OKD), Helm, ArgoCD, Ansible, Jenkins, private container registry, resource limit tuning, dan Horizontal Pod Autoscaling — ini profil platform engineer yang matang dan berpengalaman. GCP juga tercantum dan dioperasikan.</p>
+    <p><strong>Full stack — 2/10.</strong> Kariernya bergerak dari developer ke DevOps, bukan ke arah full stack. Tidak ada satu pun proyek di mana dia mengerjakan frontend dan backend bersamaan.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match.</strong> Skor total 43 berada di bawah ambang 55, sehingga otomatis Not Match sesuai pemetaan. Dia juga tidak memenuhi gating: Golang 12 &lt; 15 dan Frontend 4 &lt; 12, yang berarti bahkan jika skornya lebih tinggi, titlenya tidak akan melebihi Junior. Untuk proyek 12 bulan yang menuntut produktif langsung di Next.js dan Go, gap-nya terlalu lebar untuk ditutup dengan mentoring.</p>
+    <p>Perlu ditegaskan: ini bukan penilaian atas kualitas dia sebagai engineer, melainkan atas kecocokannya dengan JD ini. Dengan 15 tahun karier dan penguasaan platform engineering yang serius, dia kandidat kuat — untuk peran yang berbeda.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match. Pedoman gaji secara eksplisit tidak menyediakan range untuk Not Match, dan saya tidak akan menyarankan angka untuk kandidat yang tidak memenuhi requirement inti JD.</p>
+    <p>Bila PT LKI kelak membuka slot DevOps/Platform Engineer untuk proyek IBM ini, dia layak dinilai ulang dengan rubrik yang sesuai peran tersebut, dan pedoman gaji yang berlaku saat itu perlu ditetapkan terpisah — pedoman Full Stack Engineer ini tidak bisa dipakai untuk peran yang berbeda.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Platform/DevOps engineering matang: OpenShift, Helm, ArgoCD, Ansible, Jenkins</li>
+          <li>Optimasi biaya dan skalabilitas cluster (resource limit, HPA)</li>
+          <li>Praktik keamanan konkret (migrasi ConfigMap ke Secret, private registry)</li>
+          <li>15 tahun pengalaman lintas industri: fintech, pendidikan, transportasi</li>
+          <li>Domisili Jakarta</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Tidak ada bukti Golang di pekerjaan nyata meski tercantum di skill</li>
+          <li>Tidak ada React maupun Next.js sama sekali</li>
+          <li>Tidak ada bukti kerja database relasional (MySQL/PostgreSQL tidak disebut)</li>
+          <li>Bukan full stack; arah karier justru menjauh dari pengembangan aplikasi</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Periode 2010–2017 ditulis sebagai "Software developer" tanpa nama perusahaan sama sekali — tujuh tahun karier tanpa employer yang bisa diverifikasi. Baris pendidikan juga terpotong ("Thesis: Face Recognition Using The Modified Hausdorff Distance, 2") tanpa tahun kelulusan yang lengkap. Selain itu, ringkasan menyebut "more than 5 years of experience" padahal riwayat kerjanya membentang 16 tahun sejak 2010 — inkonsistensi yang perlu diklarifikasi.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>Golang tercantum di Core Skills Anda tapi tidak muncul di satu pun pencapaian. Kapan terakhir Anda menulis kode Go, dan untuk apa?</li>
+      <li>Periode 2010–2017 tidak mencantumkan nama perusahaan. Bisa dijelaskan di mana saja Anda bekerja pada rentang itu dan mengapa tidak dicantumkan?</li>
+      <li>Ringkasan Anda menyebut "more than 5 years" sementara riwayat kerja Anda dimulai 2010. Mana yang benar sebagai pengalaman software engineering aktif?</li>
+      <li>Anda menerapkan Horizontal Pod Autoscaling untuk mengontrol biaya infrastruktur. Metrik apa yang Anda pakai sebagai trigger, dan bagaimana Anda mencegah thrashing saat beban berfluktuasi?</li>
+      <li>Apakah Anda tertarik pada peran platform/DevOps daripada full stack? Jika ya, apa ekspektasi Anda untuk peran tersebut?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 6. HASHFI ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>6. Hashfi Putra</h3>
+      <p class="contact">hashfiputra0@gmail.com · +62 882 2326 1539 · Bandung, Jawa Barat · hashfiputra.vercel.app</p>
+      <p class="role">Frontend Developer, PT Sellerpintar Digital Asia / Emisell (Mei 2025 – sekarang) · ~4 tahun pengalaman</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">37</div><div class="of">/ 100</div>
+      <div><span class="badge b-nomatch">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">0</td><td class="num-cell">30</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">21</td><td class="num-cell">25</td><td><div class="bar hi"><span style="width:84%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">5</td><td class="num-cell">12</td><td><div class="bar no"><span style="width:42%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">0</td><td class="num-cell">8</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">5</td><td class="num-cell">10</td><td><div class="bar lo"><span style="width:50%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">3</td><td class="num-cell">5</td><td><div class="bar mid"><span style="width:60%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">2</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:40%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 0/30.</strong> Kata "Go" atau "Golang" tidak muncul sama sekali di CV, baik di Hard Skills maupun di deskripsi pekerjaan. Backend yang pernah dia sentuh adalah PHP (Laravel, CodeIgniter) dan NodeJS TypeScript. Karena JD menempatkan Strong Golang sebagai inti peran dengan bobot 30 poin, ketiadaan total ini menghapus hampir sepertiga skor maksimum sejak awal.</p>
+    <p><strong>Frontend — 21/25 (terkuat kedua setelah Zulkifli).</strong> Di sini dia meyakinkan untuk ukuran karier ~4 tahun. Dia "memimpin pengembangan frontend untuk fitur inti drag-and-drop builder" pada produk B2B SaaS website builder — itu fitur frontend yang secara teknis sulit, melibatkan manajemen state kompleks dan manipulasi DOM. Dia juga "secara mandiri mengembangkan landing page" dengan SEO best practices dan struktur HTML semantik, serta sedang "memimpin perombakan UI dan penulisan ulang halaman dashboard dan autentikasi". Stack-nya modern dan konsisten: React.js, Next.js, TypeScript, Tailwind, Shadcn, Radix UI, Zustand, Redux.</p>
+    <p><strong>Database 5/12, Docker 0/8, Cloud 1/5.</strong> Database hanya muncul lewat MySQL di proyek tugas akhir SMK dan secara implisit lewat Laravel/CodeIgniter — tidak ada bukti desain atau optimasi. Docker tidak disebut sama sekali. Cloud hanya berupa portofolio yang di-host di Vercel, yang bukan pengalaman mengoperasikan cloud.</p>
+    <p><strong>Full stack 5/10.</strong> Ada jejak backend nyata: dia "mengembangkan API untuk WhatsApp bot verifikasi OTP dengan NodeJS TypeScript" dan memelihara 3–4 API in-house berbasis PHP. Jadi dia bukan frontend murni — tapi peran terakhirnya secara eksplisit Frontend Developer, dan arah kariernya menyempit ke frontend, bukan melebar ke full stack.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match.</strong> Skor total 37 jauh di bawah ambang 55. Perlu dicatat bahwa dia <em>tidak</em> terkena aturan Not Match otomatis (yang mensyaratkan Golang &lt; 10 <em>dan</em> Frontend &lt; 12) karena Frontend-nya 21 — dia gugur murni karena skor total. Ini konsisten: JD ini adalah peran Full Stack dengan Golang sebagai komponen terbesar, dan dia hanya memenuhi satu dari dua sisi.</p>
+    <p>Dia dicatat sebagai kandidat cadangan karena bila salah satu dari empat slot direposisi menjadi Frontend Engineer murni, dia adalah pilihan terbaik kedua setelah Zulkifli dengan biaya yang jauh lebih rendah.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match, sesuai pedoman yang tidak menyediakan range untuk kategori ini. CV juga tidak mencantumkan ekspektasi gaji, sehingga tidak ada perbandingan terhadap budget yang bisa dilakukan.</p>
+    <p>Sebagai catatan perencanaan: jika slot Frontend Engineer dibuka, profil ~4 tahun tanpa Golang kemungkinan akan jatuh di band Junior hingga Middle bawah, dan berada dalam jangkauan anggaran. Penentuan angka pastinya harus menunggu rubrik yang sesuai peran frontend.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Next.js, React, dan TypeScript produksi yang konsisten dan modern</li>
+          <li>Memimpin fitur frontend yang secara teknis sulit (drag-and-drop builder)</li>
+          <li>Perhatian pada SEO, HTML semantik, dan optimasi performa web</li>
+          <li>Ada jejak backend nyata (API OTP dengan NodeJS TypeScript)</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Nol Golang — tidak memenuhi requirement inti JD</li>
+          <li>Tidak ada Docker sama sekali</li>
+          <li>Database sangat dangkal; tidak ada PostgreSQL</li>
+          <li>Domisili Bandung — perlu relokasi untuk onsite Jakarta</li>
+          <li>Pengalaman perusahaan kecil; belum teruji di proyek enterprise berskala</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Ada gap karier tujuh bulan yang tidak dijelaskan antara PT Mobile Solution (berakhir Oktober 2024) dan PT Sellerpintar Digital Asia (mulai Mei 2025). Selain itu, urutan pekerjaan di CV tidak kronologis — peran 2025 ditulis setelah peran 2022–2024 — yang menyulitkan pembacaan dan bisa menyembunyikan celah. Ringkasan juga mengklaim "almost 4 years of experience" yang dihitung dari April 2022 hingga sekarang tanpa memperhitungkan gap tersebut.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>Ada jeda sekitar tujuh bulan antara Oktober 2024 dan Mei 2025 di CV Anda. Apa yang Anda kerjakan pada periode itu?</li>
+      <li>Anda memimpin fitur drag-and-drop builder. Bagaimana Anda memodelkan struktur data halaman yang dibangun user, dan bagaimana Anda menangani undo/redo serta persistensi state?</li>
+      <li>Di Next.js, kapan Anda memilih Server Component dibanding Client Component pada dashboard yang Anda tulis ulang, dan bagaimana itu memengaruhi pemakaian Zustand?</li>
+      <li>Posisi ini menuntut Golang untuk REST API dan microservices, yang tidak ada di CV Anda. Apakah Anda pernah menyentuh Go, dan seberapa realistis Anda menutup gap itu dalam dua bulan pertama?</li>
+      <li>Posisi ini onsite penuh di Jakarta selama 12 bulan sementara Anda di Bandung. Apakah Anda bersedia relokasi, dan berapa notice period Anda di Emisell?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 7. RIAN ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>7. Rian Nugraha</h3>
+      <p class="contact">calledme.rian@gmail.com · 0877 7669 8551 · github.com/riannugraha · domisili tidak disebutkan (asal Depok)</p>
+      <p class="role">Principal Software Engineer, PT Accelist Lentera Indonesia (2025 – sekarang) · ~15 tahun karier</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">34</div><div class="of">/ 100</div>
+      <div><span class="badge b-warn">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">0</td><td class="num-cell">30</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>2. Frontend (Next.js, React, ES6+)</td><td class="num-cell">10</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:40%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">7</td><td class="num-cell">12</td><td><div class="bar mid"><span style="width:58%"></span></div></td></tr>
+        <tr><td>4. Docker / Containerization</td><td class="num-cell">0</td><td class="num-cell">8</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">0</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack end-to-end</td><td class="num-cell">8</td><td class="num-cell">10</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+        <tr><td>7. Track record &amp; kualitas proyek</td><td class="num-cell">5</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:100%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 0/30.</strong> Bagian Expertise mencantumkan .NET, React, Laravel, PostgreSQL, AI Agentic, Fullstack, dan Technical Leadership. Tidak ada Go di mana pun — bukan di skill, bukan di deskripsi peran. Untuk JD yang menempatkan Strong Golang sebagai inti dengan bobot 30 poin, ini gap absolut.</p>
+    <p><strong>Frontend — 10/25.</strong> "React" tercantum sebagai Expertise, tapi tidak ada satu pun deskripsi peran yang menjelaskan apa yang dia bangun dengan React. Empat peran yang dia daftarkan hanya berisi kalimat tingkat tinggi seperti "Merancang dan mengoptimasi sistem software berskala besar untuk klien enterprise" dan "Memimpin tim teknis dalam mengembangkan aplikasi web klinik". Tidak ada Next.js, tidak ada TypeScript, tidak ada penyebutan SSR/SSG atau state management. Sesuai aturan kualitas, skill yang hanya ada di daftar tanpa muncul di pengalaman kerja adalah klaim lemah — nilainya saya turunkan ke batas atas kategori "frontend dasar".</p>
+    <p><strong>Database 7/12.</strong> PostgreSQL tercantum sebagai Expertise dan dia menyebut membangun "sistem integrasi yang menjembatani rumah sakit dan penyedia asuransi" serta Electronic Medical Records — domain yang secara teknis pasti melibatkan skema relasional kompleks. Tapi sekali lagi, tidak ada satu kalimat pun tentang desain skema, indexing, atau migrasi. Nilai 7 adalah penghargaan atas konteks kerja yang implisit, bukan atas bukti eksplisit.</p>
+    <p><strong>Docker 0/8, Cloud 0/5.</strong> Tidak disebutkan sama sekali. Untuk Principal Engineer di tahun 2026, ketiadaan containerization dan cloud di CV adalah hal yang sangat tidak biasa.</p>
+    <p><strong>Full stack 8/10, Track record 5/5.</strong> Di sini dia kuat dan itu tercermin. Lima belas tahun karier dengan progresi jelas dari Fullstack Web Developer, Developer Leader, Technical Leader, hingga Principal Software Engineer, dengan tenure panjang di setiap posisi (2015–2019, 2019–2024) dan domain enterprise yang serius: kesehatan, asuransi, sistem integrasi rumah sakit.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match — dan ini adalah hasil dari aturan gating paling keras.</strong> Aturan menyatakan: jika Golang &lt; 10 <em>dan</em> Frontend &lt; 12, maka Not Match, meskipun skor total ≥ 55. Skor Golang-nya 0 dan skor Frontend-nya 10 — keduanya di bawah ambang, sehingga aturan ini berlaku secara mutlak. Skor totalnya 34 juga di bawah 55, jadi kedua jalur menghasilkan kesimpulan sama.</p>
+    <p>Saya ingin mencatat ini sebagai kasus paling disayangkan di seluruh pool. Berdasarkan senioritas dan kepemimpinan teknis, dia satu-satunya yang punya profil "Senior" sungguhan — pengalaman memimpin tim, arsitektur sistem berskala, dan tenure panjang di domain enterprise. Tapi stack-nya (.NET, Laravel) sama sekali berbeda dari yang diminta, dan untuk kontrak 12 bulan yang butuh produktif langsung, mempelajari Go plus Next.js dari nol bukan risiko yang bisa diambil.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match. Pedoman gaji tidak menyediakan range untuk kategori ini, dan memberikan angka akan menyesatkan karena dia tidak memenuhi requirement inti.</p>
+    <p>Sebagai pertimbangan tambahan: seorang Principal Software Engineer dengan 15 tahun pengalaman hampir pasti mengekspektasikan angka di atas batas maksimum Senior (Rp 18 juta) di pasar Jakarta. Bahkan jika stack-nya cocok, kemungkinan besar dia berada di luar jangkauan anggaran proyek ini. Namun sesuai pedoman, saya tidak menyarankan angka apa pun di atas batas maksimum dengan alasan apa pun.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Senioritas dan kepemimpinan teknis paling matang di pool ini (15 tahun)</li>
+          <li>Tenure panjang dan stabil di setiap perusahaan — tidak ada job hopping</li>
+          <li>Domain enterprise serius: kesehatan, asuransi, integrasi rumah sakit–asuransi</li>
+          <li>Pengalaman arsitektur dan desain sistem berskala besar</li>
+          <li>Latar belakang Depok, kemungkinan besar Jabodetabek dan bisa onsite</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Nol Golang — gugur mutlak terhadap requirement inti</li>
+          <li>Stack utama .NET dan Laravel, sepenuhnya di luar JD</li>
+          <li>React hanya klaim; tidak ada Next.js maupun TypeScript</li>
+          <li>Tidak ada Docker dan tidak ada cloud sama sekali</li>
+          <li>Risiko ekspektasi gaji jauh melampaui batas maksimum Rp 18 juta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> CV ini sangat tipis untuk level Principal Engineer — tidak ada satu pun nama produk, tech stack per proyek, angka skala, ukuran tim, atau dampak terukur. Empat peran diringkas dalam total sekitar sepuluh baris bullet generik. Untuk peran kontrak yang penilaiannya berbasis CV, kekurangan detail ini secara langsung merugikannya. Catatan kedua: pendidikan tertinggi tercatat SMK (Rekayasa Perangkat Lunak, lulus 2011) — ini bukan faktor penilaian dan tidak memengaruhi skor sesuai aturan netralitas, tetapi perlu dicek apakah IBM mensyaratkan gelar sarjana untuk penempatan kontraktor. Ketiga, "AI Agentic" dicantumkan sebagai Expertise tanpa penjelasan teknis apa pun — buzzword tanpa bukti.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>CV Anda mencantumkan React sebagai Expertise tetapi tidak ada deskripsi proyek yang menjelaskannya. Aplikasi React apa yang Anda bangun, dan seberapa dalam keterlibatan Anda — menulis kode atau mengarahkan tim?</li>
+      <li>Anda tidak mencantumkan Golang sama sekali. Apakah Anda pernah menyentuh Go? Jika belum, apa yang membuat Anda melamar posisi yang menempatkan Strong Golang sebagai requirement utama?</li>
+      <li>Anda membangun sistem integrasi antara rumah sakit dan penyedia asuransi. Jelaskan arsitekturnya: bagaimana Anda menangani perbedaan format data antar-institusi, dan bagaimana Anda menjamin konsistensi transaksi klaim?</li>
+      <li>Docker dan cloud tidak muncul di CV Anda. Bagaimana sistem yang Anda arsiteki di Medlinx dan Accelist di-deploy dan dioperasikan?</li>
+      <li>Anda menyebut "human-supervised AI agentic programming workflows". Konkretnya seperti apa yang Anda implementasikan, dan bagaimana Anda menjaga kualitas kode yang dihasilkan agen?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 8. ZAINI ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>8. Muhammad Zaini Rochman</h3>
+      <p class="contact">rochman279@gmail.com · 0813 5704 0615 · Surabaya, Indonesia 60243 · zainiirochman-portfolio.vercel.app</p>
+      <p class="role">Fresh graduate — S1 Pendidikan Teknologi Informasi, UNESA (menunggu ijazah, Agustus 2026)</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">24</div><div class="of">/ 100</div>
+      <div><span class="badge b-nomatch">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">0</td><td class="num-cell">30</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>2. Frontend</td><td class="num-cell">8</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:32%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">7</td><td class="num-cell">12</td><td><div class="bar mid"><span style="width:58%"></span></div></td></tr>
+        <tr><td>4. Docker</td><td class="num-cell">0</td><td class="num-cell">8</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack</td><td class="num-cell">4</td><td class="num-cell">10</td><td><div class="bar no"><span style="width:40%"></span></div></td></tr>
+        <tr><td>7. Track record</td><td class="num-cell">2</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:40%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">2</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:40%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 0/30.</strong> Tidak disebutkan sama sekali. Bahasa dan framework yang dia kuasai adalah Flutter, Kotlin, Laravel, Python, dan HTML.</p>
+    <p><strong>Frontend — 8/25.</strong> "Next.JS" memang tercantum di baris Programming &amp; Frameworks, tapi tidak ada satu pun dari proyek yang dia deskripsikan yang memakainya. Learning Management System (tugas akhir), Digital Library Management System, dan aplikasi lintas platform semuanya dibangun dengan "Flutter, PHP, Laravel, dan PostgreSQL/MySQL". Tidak ada React sama sekali. Ini contoh jelas skill yang hanya muncul di daftar tanpa bukti apa pun, jadi nilainya di bawah kategori "frontend dasar".</p>
+    <p><strong>Database — 7/12 (nilai terbaiknya).</strong> Ini satu-satunya area di mana ada substansi. Dia "merancang sistem Digital Library Management, mengoptimasi normalisasi database dan desain ERD untuk memastikan skalabilitas data", dan karya itu bahkan mendapat Hak Kekayaan Intelektual terdaftar (No. 001036010). Normalisasi dan ERD adalah keterampilan desain skema yang nyata — tapi konteksnya akademik, bukan sistem produksi dengan beban nyata.</p>
+    <p><strong>Docker 0/8, Cloud 1/5, Track record 2/5.</strong> Docker tidak disebut. Cloud hanya berupa frasa "cloud deployment" tanpa nama penyedia dan portofolio yang di-host di Vercel. Pengalaman kerjanya terdiri dari dua magang berdurasi pendek: operator sistem informasi di Dinas Kependudukan Sidoarjo (4 bulan) dan data management intern di Telkom Surabaya (3 bulan) — keduanya bukan peran software engineering.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match.</strong> Skor 24 jauh di bawah ambang 55. Aturan gating juga berlaku ganda: Golang 0 &lt; 10 dan Frontend 8 &lt; 12, yang secara otomatis menghasilkan Not Match terlepas dari skor total. Selain itu, pengalaman relevannya nol tahun sehingga bahkan tanpa gating, titlenya tidak akan melampaui Junior.</p>
+    <p>Ada satu masalah logistik yang berdiri sendiri dan cukup menentukan: dia masih "menunggu ijazah kelulusan" dengan periode studi tercatat hingga Agustus 2026, sementara proyek ini dimulai 15 Agustus 2026. Ketersediaannya pada tanggal mulai belum pasti.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match, sesuai pedoman yang tidak menyediakan range untuk kategori ini. CV tidak mencantumkan ekspektasi gaji sehingga tidak ada perbandingan budget yang bisa dibuat.</p>
+    <p>Catatan konstruktif: profil akademiknya kuat (IPK 3,96 dan HKI terdaftar) dan dia jelas punya potensi. Untuk program management trainee atau fresh graduate developer internal PT LKI, dia layak dipertimbangkan — tetapi bukan untuk penempatan klien yang menuntut produktif langsung di stack Go dan Next.js.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Desain database dan ERD yang nyata, dengan HKI terdaftar</li>
+          <li>IPK 3,96 dari 4,00 — kemampuan belajar yang sangat baik</li>
+          <li>Pengalaman memimpin organisasi mahasiswa (Ketua HMPPTI, Kepala Divisi GenBI)</li>
+          <li>Pernah mengerjakan produk end-to-end (LMS) meski dalam konteks akademik</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Nol Golang, nol React, nol pengalaman software engineering produksi</li>
+          <li>Next.js diklaim di skill tapi tidak muncul di satu pun proyek</li>
+          <li>Tidak ada Docker; cloud hanya sebatas hosting portofolio</li>
+          <li>Domisili Surabaya — perlu relokasi untuk onsite Jakarta</li>
+          <li>Kelulusan belum final; ketersediaan per 15 Agustus 2026 belum pasti</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Latar belakang studinya adalah <em>Pendidikan</em> Teknologi Informasi (jurusan kependidikan), bukan Teknik Informatika murni — bukan masalah dengan sendirinya, tapi menjelaskan mengapa pengalamannya lebih dekat ke pengajaran dan pengelolaan data daripada rekayasa perangkat lunak. Ringkasan CV juga menggunakan bahasa yang sangat superlatif ("stellar academic record", "Adept at leveraging technical acumen") yang tidak sebanding dengan pengalaman kerja aktualnya — dua magang non-engineering berdurasi total tujuh bulan.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>Next.JS tercantum di skill Anda tetapi tidak ada di satu pun proyek yang Anda deskripsikan. Apa yang pernah Anda bangun dengannya?</li>
+      <li>Anda merancang ERD untuk Digital Library Management System hingga mendapat HKI. Jelaskan keputusan normalisasi yang paling sulit di sana dan mengapa Anda mengambilnya.</li>
+      <li>Kapan tepatnya Anda menerima ijazah, dan apakah Anda bisa mulai bekerja penuh waktu onsite di Jakarta pada 15 Agustus 2026?</li>
+      <li>Anda menyebut "cloud deployment dan web infrastructure management". Penyedia cloud apa, dan apa yang Anda kelola di sana?</li>
+      <li>JD ini menuntut Golang dan Next.js sebagai requirement wajib, sementara pengalaman Anda di Laravel dan Flutter. Apa yang membuat Anda melamar posisi ini?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 9. DIAH ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>9. Diah Arianti</h3>
+      <p class="contact">sokkaflowers@gmail.com · +62 813 3298 6140 · Ragunan, Jakarta Selatan</p>
+      <p class="role">IT Governance &amp; Bug Fixing Officer, Takaful Keluarga Insurance (Jan 2026 – sekarang) · latar belakang akademik/riset AI</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">23</div><div class="of">/ 100</div>
+      <div><span class="badge b-nomatch">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">0</td><td class="num-cell">30</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>2. Frontend</td><td class="num-cell">1</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:4%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">4</td><td class="num-cell">12</td><td><div class="bar no"><span style="width:33%"></span></div></td></tr>
+        <tr><td>4. Docker</td><td class="num-cell">6</td><td class="num-cell">8</td><td><div class="bar mid"><span style="width:75%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">2</td><td class="num-cell">5</td><td><div class="bar lo"><span style="width:40%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack</td><td class="num-cell">3</td><td class="num-cell">10</td><td><div class="bar no"><span style="width:30%"></span></div></td></tr>
+        <tr><td>7. Track record</td><td class="num-cell">3</td><td class="num-cell">5</td><td><div class="bar mid"><span style="width:60%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 0/30.</strong> Tidak disebutkan. Bahasa yang dia kuasai adalah Python, Java, C++, Delphi, C#, dan SQL.</p>
+    <p><strong>Frontend — 1/25.</strong> Nyaris kosong. Satu-satunya jejak web adalah disastersoft.com, "aplikasi berbasis web yang memungkinkan pengguna mengunggah gambar untuk klasifikasi menggunakan model CNN" dengan tech stack Python, TensorFlow, OpenCV — artinya frontend-nya kemungkinan besar template Flask sederhana. Tidak ada React, Next.js, JavaScript, atau TypeScript di mana pun di CV.</p>
+    <p><strong>Docker — 6/8 (nilai terbaiknya, dan mengejutkan).</strong> Ini satu-satunya area yang bersinggungan dengan JD. Dia "mengelola infrastruktur website dan deployment menggunakan teknologi kontainerisasi seperti Kubernetes dan Docker", dan proyek kooncir.com berjalan di atas "Docker, Kubernetes, Linux VPS". Untuk seseorang dengan latar belakang akademik, penguasaan orkestrasi kontainer yang nyata patut dicatat.</p>
+    <p><strong>Database 4/12, Cloud 2/5, Full stack 3/10.</strong> MySQL, PostgreSQL, dan SQL Server tercantum di skill tapi tidak pernah muncul di deskripsi proyek — klaim tanpa bukti. Cloud hanya berupa VPS Linux, bukan AWS/GCP/Azure. Full stack rendah karena kariernya adalah kombinasi mengajar, riset, dan otomatisasi Python, bukan pengembangan aplikasi web end-to-end.</p>
+    <p><strong>Track record 3/5.</strong> Kredensial akademiknya kuat — S2 Manajemen Teknologi ITS, lima publikasi IEEE dan jurnal internasional tentang CNN dan klasifikasi citra medis. Ini prestasi nyata, tetapi rubrik menilai proyek enterprise dan dampak produk, bukan publikasi ilmiah.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match.</strong> Skor 23 jauh di bawah ambang 55, dan aturan gating berlaku mutlak: Golang 0 &lt; 10 dan Frontend 1 &lt; 12 secara otomatis menghasilkan Not Match. Profilnya adalah AI/Data Scientist dan pendidik, bukan Full Stack Engineer — CV-nya tidak berisi satu pun elemen dari empat requirement wajib JD kecuali Docker.</p>
+    <p>Ini tampaknya kasus lamaran yang tidak selaras dengan JD. Kompetensi intinya — deep learning, computer vision, klasifikasi citra medis — sangat spesifik dan bernilai, tetapi tidak berpotongan dengan kebutuhan proyek ini.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match. Pedoman gaji tidak menyediakan range untuk kategori ini dan memberi angka akan menyesatkan.</p>
+    <p>Bila di kemudian hari PT LKI memiliki kebutuhan AI/Machine Learning Engineer atau Data Scientist, CV ini layak diarsipkan dan dinilai ulang dengan rubrik yang sesuai — profil publikasi IEEE dan pengalaman deep learning-nya jarang ditemui di pool umum.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Docker dan Kubernetes nyata untuk deployment dan infrastruktur</li>
+          <li>Kompetensi deep learning dan computer vision yang mendalam (CNN, TensorFlow, OpenCV)</li>
+          <li>Lima publikasi ilmiah IEEE dan jurnal internasional</li>
+          <li>S2 Manajemen Teknologi ITS; pengalaman mengajar dan membimbing</li>
+          <li>Domisili Ragunan, Jakarta Selatan — logistik onsite tidak bermasalah</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Nol Golang, nol React/Next.js, nol JavaScript</li>
+          <li>Database hanya klaim di skill list, tidak ada bukti pemakaian</li>
+          <li>Bukan pengembang aplikasi web; tidak ada bukti membangun REST API produksi</li>
+          <li>Tidak ada cloud publik (AWS/GCP/Azure)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Riwayat karier sangat terfragmentasi dan penuh tumpang tindih: peran freelance dan paruh waktu berjalan bersamaan (private tutor Jan 2022–sekarang beririsan dengan Idea-ai Okt 2024–Apr 2025, Intel Jun–Okt 2024, dan Graduate Research Assistant Sep 2021–Sep 2022). Ada juga gap besar tanpa penjelasan antara Kalbis Institute (berakhir Maret 2018) dan National University of Malaysia (mulai September 2021). Peran teknis terlamanya, Maxxima Innovative Engineering, berakhir tahun 2012 — empat belas tahun lalu, dan berbasis Delphi 7 serta C++. Peran saat ini di Takaful Keluarga (data patching dan bug fixing) baru berjalan sejak Januari 2026.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>JD ini menuntut Golang, React, dan Next.js sebagai requirement wajib, sementara CV Anda tidak memuat ketiganya. Apa yang membuat Anda melamar posisi ini?</li>
+      <li>Anda mengelola deployment dengan Docker dan Kubernetes di kooncir.com. Ceritakan setup-nya: berapa node, bagaimana Anda menangani persistensi data WordPress, dan bagaimana strategi backup Anda?</li>
+      <li>MySQL, PostgreSQL, dan SQL Server tercantum di skill Anda tapi tidak muncul di deskripsi proyek. Di sistem mana Anda pernah memakainya, dan sekompleks apa skemanya?</li>
+      <li>Terdapat jeda antara Maret 2018 dan September 2021 di CV Anda. Apa yang Anda kerjakan pada periode itu?</li>
+      <li>Apakah Anda lebih tertarik pada peran AI/Data Science? Jika ya, saya bisa mengarsipkan CV Anda untuk kebutuhan tersebut alih-alih posisi ini.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 10. MUZAKI ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>10. Muzaki Abdullah Irsyad</h3>
+      <p class="contact">abdullahmuzaki2912@gmail.com · 0887 1627 843 · Kec. Makasar, Jakarta Timur 13570</p>
+      <p class="role">Pranata Komputer, Museum Penerangan (Nov 2025 – Mei 2026) · fresh graduate, latar belakang IT support</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">11</div><div class="of">/ 100</div>
+      <div><span class="badge b-nomatch">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">0</td><td class="num-cell">30</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>2. Frontend</td><td class="num-cell">2</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:8%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">2</td><td class="num-cell">12</td><td><div class="bar no"><span style="width:17%"></span></div></td></tr>
+        <tr><td>4. Docker</td><td class="num-cell">0</td><td class="num-cell">8</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack</td><td class="num-cell">1</td><td class="num-cell">10</td><td><div class="bar no"><span style="width:10%"></span></div></td></tr>
+        <tr><td>7. Track record</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">4</td><td class="num-cell">5</td><td><div class="bar hi"><span style="width:80%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang — 0/30.</strong> Tidak disebutkan sama sekali, baik di daftar skill maupun di pengalaman kerja.</p>
+    <p><strong>Frontend — 2/25.</strong> Dari daftar skill yang sangat panjang (lebih dari 60 item), yang relevan dengan frontend hanya "Tailwind CSS" dan "HTML5 &amp; CSS3". Tidak ada React, Next.js, atau JavaScript. Tidak ada satu pun proyek web yang dideskripsikan. Tailwind tanpa framework JavaScript apa pun praktis tidak bermakna untuk peran ini.</p>
+    <p><strong>Database 2/12, Docker 0/8, Cloud 1/5.</strong> "SQL" tercantum di daftar skill tanpa konteks. Docker tidak disebut (Jenkins ada, tapi tanpa penjelasan). Cloud hanya berupa klaim "sertifikasi cloud computing" di paragraf pembuka tanpa nama penyedia atau nama sertifikatnya.</p>
+    <p><strong>Full stack 1/10, Track record 1/5.</strong> Tiga pengalaman kerjanya adalah Pranata Komputer (administrator sistem di museum), Teaching Assistant (menyiapkan materi kuliah, mengoreksi tugas), dan Junior IT Support (pemeliharaan dan perbaikan perangkat keras dan lunak). Tidak satu pun melibatkan penulisan kode aplikasi. Sertifikasinya adalah "Getting Started with Python Programming" dan "Learning the Basics of AI" dari Dicoding — level pemula.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match.</strong> Skor 11 adalah salah satu yang terendah di pool. Aturan gating berlaku mutlak: Golang 0 &lt; 10 dan Frontend 2 &lt; 12, menghasilkan Not Match otomatis. Tidak ada pengalaman software development sama sekali, sehingga tidak ada dasar untuk mempertimbangkannya bahkan pada level Junior.</p>
+    <p>Profilnya adalah IT Support dan administrator sistem, bukan software engineer. Ini ketidakcocokan kategori peran, bukan sekadar perbedaan tingkat kemampuan.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match, dan pedoman tidak menyediakan range untuk kategori ini.</p>
+    <p>Bila PT LKI memiliki kebutuhan IT Support atau System Administrator, CV ini bisa diarsipkan untuk keperluan tersebut — domisili Jakarta Timur dan pengalaman troubleshooting-nya relevan di sana.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>IPK 3,86 dari 4,00 — kemampuan akademik baik</li>
+          <li>Pengalaman IT support dan troubleshooting perangkat keras/lunak</li>
+          <li>Pengalaman organisasi dan kepemimpinan yang luas</li>
+          <li>Domisili Jakarta Timur — logistik onsite tidak bermasalah</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Nol Golang, nol React/Next.js, nol pengalaman pengembangan aplikasi</li>
+          <li>Tidak ada satu pun proyek software yang dideskripsikan</li>
+          <li>Sertifikasi teknis hanya level pemula (Dicoding "Getting Started")</li>
+          <li>Daftar skill sangat panjang tanpa satu pun didukung bukti proyek</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Beberapa masalah pada CV. <em>Pertama</em>, seluruh isi CV terduplikasi — halaman pertama diulang secara identik di halaman kedua, termasuk blok pendidikan yang muncul dua kali dengan urutan kacau (SMP tercatat "2021 – 2025"). Ini menunjukkan kurangnya ketelitian dasar. <em>Kedua</em>, tanggal kerja tumpang tindih: Junior IT Support (Des 2022 – Des 2024) beririsan dengan Teaching Assistant (Sep 2023 – Sep 2025), yang beririsan dengan Pranata Komputer (Nov 2025 – Mei 2026), sementara masa studi tercatat 2021–2025. <em>Ketiga</em>, daftar skill memuat lebih dari 60 item termasuk "Scrum Master", "Project Management", "Cybersecurity Basics", dan "Hardware Engineering" sekaligus — pola inflasi skill yang justru menurunkan kredibilitas keseluruhan CV. <em>Keempat</em>, peran terakhir tercatat berakhir Mei 2026 tanpa penjelasan.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <ol class="qlist">
+      <li>CV Anda tidak memuat satu pun proyek pengembangan software. Apakah Anda pernah membangun aplikasi web, dan dengan apa?</li>
+      <li>Posisi ini mensyaratkan Golang untuk REST API dan microservices, serta Next.js untuk frontend. Keduanya tidak ada di CV Anda. Apa yang membuat Anda melamar?</li>
+      <li>Daftar skill Anda memuat lebih dari 60 item termasuk Scrum Master dan Cybersecurity. Mana tiga yang benar-benar Anda kuasai hingga bisa dipakai bekerja hari pertama?</li>
+      <li>Isi CV Anda terduplikasi penuh dan tanggal pendidikan tercatat tidak konsisten. Bisa dikirimkan versi CV yang sudah diperbaiki?</li>
+      <li>Apakah Anda lebih tertarik pada jalur IT Support atau software development? Jawaban jujur akan membantu saya mengarahkan lamaran Anda ke posisi yang tepat.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ===== 11. BAGUS ===== -->
+<div class="cand">
+  <div class="cand-head">
+    <div>
+      <h3>11. Muhammad Bagus Ali Maksum</h3>
+      <p class="contact">mbagusalimaksum07@gmail.com · +62 852 2974 9846 · Pemalang, Jawa Tengah 52353</p>
+      <p class="role">Fresh graduate — S1 Teknologi Informasi, UIN Walisongo (Okt 2025) · pengalaman magang IT Support</p>
+    </div>
+    <div class="bigscore">
+      <div class="n">3</div><div class="of">/ 100</div>
+      <div><span class="badge b-nomatch">Not Match</span></div>
+    </div>
+  </div>
+  <div class="cand-body">
+
+    <h4>Breakdown Skor</h4>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Kriteria</th><th class="num-cell">Skor</th><th class="num-cell">Bobot</th><th style="width:34%;">Visual</th></tr></thead>
+      <tbody>
+        <tr><td>1. Golang</td><td class="num-cell">0</td><td class="num-cell">30</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>2. Frontend</td><td class="num-cell">0</td><td class="num-cell">25</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>3. Relational Database</td><td class="num-cell">1</td><td class="num-cell">12</td><td><div class="bar no"><span style="width:8%"></span></div></td></tr>
+        <tr><td>4. Docker</td><td class="num-cell">0</td><td class="num-cell">8</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>5. Cloud</td><td class="num-cell">0</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>6. Kedalaman full stack</td><td class="num-cell">0</td><td class="num-cell">10</td><td><div class="bar no"><span style="width:0%"></span></div></td></tr>
+        <tr><td>7. Track record</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+        <tr><td>8. Kesesuaian logistik</td><td class="num-cell">1</td><td class="num-cell">5</td><td><div class="bar no"><span style="width:20%"></span></div></td></tr>
+      </tbody>
+    </table></div>
+
+    <h4>Alasan Skor</h4>
+    <p><strong>Golang 0/30 dan Frontend 0/25.</strong> Tidak ada bahasa pemrograman, framework, maupun teknologi web apa pun yang disebutkan. Bagian Keterampilan berbunyi: "Microsoft Office (Word, Excel, PowerPoint), Dasar Pemrograman, Dasar Jaringan Komputer, Komunikasi, Kepemimpinan, Teamwork, Adaptif". Frasa "Dasar Pemrograman" tanpa menyebut bahasa apa pun tidak bisa dinilai lebih dari nol untuk requirement teknis yang spesifik.</p>
+    <p><strong>Database 1/12, Docker 0/8, Cloud 0/5.</strong> Basis data hanya muncul sebagai mata kuliah ("Mempelajari pemrograman dasar, basis data, dan jaringan komputer") — pengetahuan akademik tanpa penerapan. Docker dan cloud tidak disebut sama sekali.</p>
+    <p><strong>Full stack 0/10, Track record 1/5.</strong> Satu-satunya pengalaman kerjanya adalah magang IT Support selama tiga bulan di KSPPS NU Sejahtera, dengan tugas "pemeliharaan dan troubleshooting perangkat komputer" dan "membantu operasional sistem komputer dan jaringan sederhana". Tidak ada proyek software, tidak ada portofolio, tidak ada tautan GitHub.</p>
+    <p><strong>Logistik 1/5.</strong> Berdomisili di Pemalang, Jawa Tengah — sekitar 400 km dari Jakarta. Relokasi wajib untuk posisi onsite ini.</p>
+
+    <h4>Alasan Title</h4>
+    <p><strong>Not Match.</strong> Skor 3 adalah yang terendah di seluruh pool. Aturan gating berlaku mutlak (Golang 0 &lt; 10 dan Frontend 0 &lt; 12), dan tidak ada satu pun requirement JD yang terpenuhi bahkan sebagian. CV-nya sendiri secara jujur mendeskripsikan dirinya sebagai fresh graduate dengan "kemampuan dasar di bidang sistem komputer, jaringan, dan pemecahan masalah teknis" — bukan sebagai pengembang perangkat lunak.</p>
+    <p>Ini lamaran yang tidak sesuai sasaran, dan saya sarankan responsnya berupa penolakan yang sopan disertai saran arah karier, bukan sekadar penolakan otomatis.</p>
+
+    <h4>Alasan Gaji</h4>
+    <p>Tidak ada penawaran gaji karena titlenya Not Match; pedoman tidak menyediakan range untuk kategori ini dan tidak ada dasar kompetensi untuk menetapkan angka.</p>
+
+    <div class="two-col">
+      <div>
+        <h4>Kekuatan Utama</h4>
+        <ul>
+          <li>Pengalaman kepemimpinan organisasi (Ketua Umum IMPP UIN Walisongo)</li>
+          <li>Sarjana Komputer dengan IPK 3,35</li>
+          <li>Pengalaman dasar troubleshooting IT</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kelemahan / Gap</h4>
+        <ul>
+          <li>Tidak ada satu pun bahasa pemrograman yang disebutkan di CV</li>
+          <li>Tidak ada proyek, portofolio, maupun GitHub</li>
+          <li>Satu-satunya pengalaman adalah magang IT Support tiga bulan</li>
+          <li>Domisili Pemalang — sekitar 400 km dari lokasi onsite Jakarta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warnbox">
+      <strong>Red flags:</strong> Tidak ada red flag dalam arti ketidakjujuran — sebaliknya, CV ini jujur dan konsisten tentang keterbatasannya. Masalahnya murni ketidaksesuaian: kandidat melamar posisi Full Stack Engineer tanpa latar belakang pengembangan perangkat lunak sama sekali. Perlu dicatat juga bahwa masa studi tercatat Juli 2020 – Oktober 2025 (sekitar 5 tahun 3 bulan) tanpa penjelasan, dan tidak ada aktivitas tercatat sepanjang 2024–2025 selain kuliah.
+    </div>
+
+    <h4>Pertanyaan Interview Teknis yang Dipersonalisasi</h4>
+    <p class="muted">Interview teknis tidak direkomendasikan untuk posisi ini karena tidak ada dasar kompetensi yang bisa diverifikasi terhadap requirement JD. Jika PT LKI ingin tetap melakukan percakapan untuk keperluan talent pool jangka panjang, pertanyaan berikut lebih sesuai:</p>
+    <ol class="qlist">
+      <li>Bahasa pemrograman apa yang pernah Anda pelajari selama kuliah, dan proyek apa yang pernah Anda selesaikan dengannya?</li>
+      <li>Apakah Anda punya portofolio, GitHub, atau tugas akhir berbentuk aplikasi yang bisa saya lihat?</li>
+      <li>Apakah minat karier Anda lebih ke arah IT Support/jaringan atau software development?</li>
+      <li>Apakah Anda bersedia dan mampu relokasi ke Jakarta untuk pekerjaan onsite selama 12 bulan?</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============ APPENDIX ============ -->
+<h2 class="section">05 — Lampiran</h2>
+<p class="section-title">Appendix</p>
+
+<div class="card">
+  <h4 style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">A. Rubrik Penilaian (total 100 poin)</h4>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>#</th><th>Kriteria</th><th class="num-cell">Bobot</th><th>Panduan Penilaian</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Golang (REST API &amp; microservices)</td><td class="num-cell">30</td><td>26–30 = 3+ thn Go produksi, membangun microservices/REST API skala nyata · 18–25 = 1–3 thn Go produksi · 10–17 = Go hanya di side project atau disebut tanpa bukti · 0–9 = tidak ada Go</td></tr>
+      <tr><td>2</td><td>Frontend (Next.js, React.js, ES6+)</td><td class="num-cell">25</td><td>21–25 = Next.js + React produksi, paham SSR/SSG/App Router, state management, TypeScript · 14–20 = React kuat tapi Next.js minim · 7–13 = frontend dasar atau framework lain saja · 0–6 = tidak ada</td></tr>
+      <tr><td>3</td><td>Relational Database (MySQL/PostgreSQL)</td><td class="num-cell">12</td><td>10–12 = desain skema, optimasi query, indexing, migrasi · 6–9 = CRUD via ORM saja · 1–5 = hanya NoSQL atau sekadar disebut · 0 = tidak ada</td></tr>
+      <tr><td>4</td><td>Docker / Containerization</td><td class="num-cell">8</td><td>7–8 = Dockerfile, docker-compose, CI/CD, K8s sebagai plus · 4–6 = pernah pakai untuk dev environment · 1–3 = hanya disebut di skill list · 0 = tidak ada</td></tr>
+      <tr><td>5</td><td>Cloud (AWS/GCP/Azure)</td><td class="num-cell">5</td><td>4–5 = deploy &amp; operate di cloud, ada sertifikasi · 2–3 = pernah menyentuh · 0–1 = tidak ada. Nilai plus — ketiadaan cloud tidak membuat kandidat kuat menjadi Not Match</td></tr>
+      <tr><td>6</td><td>Kedalaman full stack end-to-end</td><td class="num-cell">10</td><td>Bukti mengerjakan FE + BE dalam satu proyek, bukan dua peran terpisah di dua era. Turut menilai total tahun pengalaman relevan</td></tr>
+      <tr><td>7</td><td>Track record &amp; kualitas proyek</td><td class="num-cell">5</td><td>Proyek enterprise/klien besar, skala user, ownership, dampak terukur, stabilitas karier</td></tr>
+      <tr><td>8</td><td>Kesesuaian logistik</td><td class="num-cell">5</td><td>Domisili Jabodetabek &amp; bersedia onsite Jakarta (3) · tersedia per 15 Agu 2026 atau notice ≤1 bulan (1) · bersedia kontrak 12 bulan (1). Informasi tidak ada di CV → nilai netral dan ditandai perlu dikonfirmasi</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h4 style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">B. Aturan Gating dan Pemetaan Title</h4>
+  <ul>
+    <li>Skor Golang &lt; 15 → title maksimal <strong>Junior Engineer</strong>, berapa pun skor totalnya. JD menyebut "Strong Golang" sebagai inti peran. <span class="muted">(Berlaku pada: Zulkifli, Orias)</span></li>
+    <li>Skor Frontend &lt; 12 → title maksimal <strong>Junior Engineer</strong>. <span class="muted">(Berlaku pada: Yasir Alfarizi)</span></li>
+    <li>Golang &lt; 10 <em>dan</em> Frontend &lt; 12 → <strong>Not Match</strong>, meskipun skor total ≥ 55. <span class="muted">(Berlaku pada: Rian Nugraha, Zaini Rochman, Diah Arianti, Muzaki Abdullah, Bagus Ali Maksum)</span></li>
+    <li>Batasan pengalaman: Senior butuh ≥5 tahun pengalaman relevan · Middle 3–5 tahun · di bawah 3 tahun maksimal Junior. <span class="muted">(Berlaku pada: Orias)</span></li>
+  </ul>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Skor Total</th><th>Title</th><th>Syarat Tambahan</th></tr></thead>
+    <tbody>
+      <tr><td>85–100</td><td><span class="badge b-senior">Senior Engineer</span></td><td>≥5 thn pengalaman, Golang ≥26, Frontend ≥21</td></tr>
+      <tr><td>70–84</td><td><span class="badge b-middle">Middle Engineer</span></td><td>3–5 thn, Golang ≥18, Frontend ≥14</td></tr>
+      <tr><td>55–69</td><td><span class="badge b-junior">Junior Engineer</span></td><td>Fondasi ada, butuh mentoring</td></tr>
+      <tr><td>&lt; 55</td><td><span class="badge b-nomatch">Not Match</span></td><td>Gap terlalu besar untuk proyek 12 bulan yang perlu langsung produktif</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<div class="card">
+  <h4 style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">C. Pedoman Gaji (gross per bulan)</h4>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>Title</th><th>Range yang Disarankan</th><th>Batas Maksimum</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-senior">Senior Engineer</span></td><td class="salary">Rp 15.000.000 – Rp 18.000.000</td><td class="salary">Rp 18.000.000</td></tr>
+      <tr><td><span class="badge b-middle">Middle Engineer</span></td><td class="salary">Rp 11.000.000 – Rp 14.000.000</td><td class="salary">Rp 14.000.000</td></tr>
+      <tr><td><span class="badge b-junior">Junior Engineer</span></td><td class="salary">Rp 8.000.000 – Rp 10.000.000</td><td class="salary">Rp 10.000.000</td></tr>
+      <tr><td><span class="badge b-nomatch">Not Match</span></td><td class="muted">— tidak ada penawaran</td><td class="muted">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="margin-top:12px;">Posisi di dalam band ditentukan oleh skor: bagian atas band untuk skor di ujung atas rentang title, bagian bawah band untuk skor di ujung bawah. Tidak ada satu pun angka dalam laporan ini yang melampaui batas maksimum, dengan alasan apa pun. Tidak ada kandidat yang mencantumkan ekspektasi gaji di CV-nya, sehingga tidak ada peringatan selisih budget yang dapat dihitung — namun catatan risiko negosiasi telah dicantumkan pada kandidat yang secara pasar kemungkinan besar berada di atas band-nya (Zikri, Yasir, Zulkifli).</p>
+</div>
+
+<div class="card">
+  <h4 style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">D. File yang Gagal Diproses</h4>
+  <p><strong>Tidak ada.</strong> Seluruh 11 file PDF dalam folder Google Drive berhasil dibaca dan diekstrak isinya secara utuh. Rincian file yang diproses: Yopi Puhun.pdf, Zulkifli.pdf, Yasir Alfarizi.pdf, Orias Tanjung.pdf, Rian Nugraha.pdf, Muzaki Abdullah Irsyad.pdf, Muhammad Zikri Cirrus Marquel Bismar.pdf, Muhammad Bagus Ali Maksum.pdf, Mohammad Zaini Rochman.pdf, Diah Arianti.pdf, Hashfi Putra.pdf.</p>
+  <p class="muted">Catatan kualitas ekstraksi: beberapa CV mengalami penggabungan karakter atau kehilangan spasi pada proses konversi PDF ke teks (paling terlihat pada CV Yasir Alfarizi dan Muzaki Abdullah Irsyad). Hal ini tidak menghalangi pembacaan substansi, tetapi ada kemungkinan kecil detail minor terlewat. CV Rian Nugraha memuat penanda "Page 1" tanpa halaman lanjutan — bila kandidat ini akan diproses lebih jauh, sebaiknya diminta versi lengkapnya.</p>
+</div>
+
+<div class="card">
+  <h4 style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">E. Pengecekan Silang Konsistensi</h4>
+  <p>Sesuai aturan kualitas, berikut penjelasan untuk pasangan kandidat berskor mirip namun berprofil sangat berbeda:</p>
+  <ul>
+    <li><strong>Zulkifli (72) vs Zikri (70)</strong> — hampir sama skornya, tapi titlenya berbeda. Zulkifli unggul jauh di frontend (23 vs 19) dan setara di full stack, tetapi skor Golang-nya 13 memicu gating dan menurunkan titlenya ke Junior. Zikri lebih rendah skornya namun terdistribusi melewati semua ambang gating, sehingga menjadi Middle. Ini bukan inkonsistensi melainkan konsekuensi langsung dari aturan gating yang memprioritaskan Golang.</li>
+    <li><strong>Orias (66) vs Yasir (61)</strong> — Orias hanya punya 2–3 tahun pengalaman, Yasir punya 5 tahun di enterprise. Orias tetap unggul karena skornya menyebar di enam kriteria, sementara Yasir mengumpulkan hampir seluruh nilainya di tiga kriteria (Golang 27, DB 12, Docker 8) lalu kehilangan 22 poin di frontend dan 7 poin di kedalaman full stack. Rubrik ini memang memberi bobot besar pada keseimbangan full stack, dan itulah yang tercermin.</li>
+    <li><strong>Rian (34) vs Hashfi (37)</strong> — Rian punya 15 tahun pengalaman dan Hashfi hanya 4 tahun, tetapi Hashfi unggul. Penyebabnya tunggal: frontend. Hashfi mendapat 21 poin dari Next.js/React produksi, Rian hanya 10 karena React-nya sebatas klaim di daftar Expertise tanpa bukti apa pun di deskripsi peran. Senioritas tidak memberi poin otomatis dalam rubrik ini — yang dinilai adalah bukti kecocokan dengan JD.</li>
+    <li><strong>Yopi (43) vs Diah (23)</strong> — keduanya bukan full stack developer dan keduanya kuat di containerization. Yopi unggul 20 poin karena masih memiliki jejak backend engineering nyata (12 poin di Golang untuk klaim yang setidaknya didukung latar belakang backend, dan 8 poin penuh di Docker/OpenShift), sementara profil Diah hampir seluruhnya riset AI dan pengajaran dengan nyaris nol jejak pengembangan aplikasi web.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h4 style="margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:700;">F. Disclaimer</h4>
+  <p><strong>Seluruh penilaian dalam laporan ini berbasis dokumen CV semata dan wajib divalidasi melalui interview teknis sebelum keputusan perekrutan diambil.</strong> CV adalah dokumen pemasaran diri; ia menunjukkan apa yang kandidat pilih untuk ditampilkan, bukan keseluruhan kemampuannya. Kandidat yang buruk dalam menulis CV bisa saja engineer yang sangat baik, dan sebaliknya.</p>
+  <p>Konsekuensi praktisnya: skor rendah pada kriteria tertentu sering berarti "tidak terbukti di CV", bukan "tidak dikuasai". Ini paling relevan untuk Zikri (Docker tidak disebut sama sekali padahal dia engineer ByteDance) dan Zulkifli (Golang tidak muncul di proyek padahal tercantum lengkap dengan framework-nya). Kedua kasus ini bisa berubah signifikan setelah interview, dan pertanyaan yang dipersonalisasi di setiap kartu kandidat dirancang khusus untuk menguji titik-titik meragukan tersebut.</p>
+  <p>Penilaian dilakukan secara netral tanpa mempertimbangkan usia, jenis kelamin, foto, agama, suku, status pernikahan, maupun nama almamater. Yang dinilai hanya kompetensi teknis, bukti pengalaman, dan kesesuaian dengan Job Description. Domisili dinilai semata-mata karena posisi ini onsite dan menyangkut kelayakan logistik, bukan sebagai penilaian atas kandidat.</p>
+  <p>Rekomendasi gaji mengikuti pedoman internal PT LKI dan tidak boleh dianggap sebagai penawaran final. Angka aktual bergantung pada hasil interview, negosiasi, dan persetujuan klien. Tidak ada angka dalam laporan ini yang melampaui batas maksimum budget yang ditetapkan.</p>
+</div>
+
+<footer>
+  <p>Laporan Analisa Kandidat — Full Stack Engineer · Klien: IBM via PT Lintas Kreasi Indonesia · Disusun 21 Juli 2026 · 11 CV diproses · Dokumen internal, bersifat rahasia dan berisi data pribadi kandidat. Mohon tidak disebarkan di luar tim rekrutmen dan pemangku kepentingan proyek.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.more-btn');
+  function closeAll(except){
+    document.querySelectorAll('.excel-note.open').forEach(function(n){
+      if(n.id!==except){ n.classList.remove('open');
+        var b=document.querySelector('.more-btn[data-note="'+n.id+'"]'); if(b) b.classList.remove('open'); }
+    });
+  }
+  btns.forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.stopPropagation();
+      var id = btn.getAttribute('data-note');
+      var note = document.getElementById(id);
+      var willOpen = !note.classList.contains('open');
+      closeAll(willOpen ? id : null);
+      note.classList.toggle('open', willOpen);
+      btn.classList.toggle('open', willOpen);
+    });
+  });
+  document.querySelectorAll('.excel-note').forEach(function(n){
+    n.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
+  document.addEventListener('click', function(){ closeAll(null); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeAll(null); });
+})();
+</script>
+</body>
+</html>
